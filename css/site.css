@@ -25,3 +25,27 @@ footer{background:#0b2035;color:#fff;padding:36px 0}footer a{color:#fff}footer .
 @media(max-width:560px){header nav a:first-child{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .yt{display:grid;gap:20px;margin-top:22px}.yt a{color:inherit;text-decoration:none;line-height:1.45}.yt img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin-bottom:8px}@media(min-width:800px){.yt{grid-template-columns:repeat(3,1fr)}}
+
+/* તહેવારનો દેખાવ */
+@font-face{font-family:'Mogra';font-display:swap;src:url(../fonts/mogra-gujarati-400-normal.woff2) format('woff2');unicode-range:U+20,U+964-965,U+A81-AF1,U+200C-200D}
+:root{--fa:#05323f;--fb:#0a6560;--fc:#14804f;--fk:#f7bd2a;--s1:#05323f;--s2:#0a6560;--s3:#2f9a6b}
+.gar{position:absolute;inset:0 0 auto;width:100%;height:74px;pointer-events:none;transform-origin:top;z-index:1}
+.wish{font-family:'Mogra','Hind Vadodara',sans-serif;font-size:clamp(35px,9.4vw,64px);line-height:1.22;color:var(--fk);text-shadow:0 3px 0 #0003}
+@keyframes hop{30%{transform:translateY(-22px) scale(1.03)}60%{transform:translateY(0) scale(1.03,.96)}}
+.skl{position:absolute;left:0;bottom:0;width:100%;height:150px;z-index:0}
+.fst{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}.fst i{position:absolute;top:-60px;opacity:.5;animation:dropf linear infinite}.fst svg{display:block;width:100%}@keyframes dropf{to{transform:translate(50px,1000px) rotate(300deg)}}
+.f-kite i,.f-star i{animation-name:risef;top:auto;bottom:-80px}@keyframes risef{to{transform:translate(60px,-1000px) rotate(16deg)}}.f-star i{opacity:.35}.f-rain i{opacity:.6;width:5px!important;animation-duration:1.6s!important}
+.trv{position:absolute;z-index:2;left:0;top:34%;width:104px;pointer-events:none;animation:pass 24s linear 2s infinite both}.trv svg{width:100%;display:block}.v-rath,.v-cart{top:auto;bottom:4px;z-index:4}.v-rocket{animation-duration:11s}.v-rath{width:88px}.v-cart{width:210px}.v-birds{top:18%;opacity:.8}.v-kitefly,.v-balloon{top:22%;opacity:.9}
+@keyframes pass{0%{transform:translateX(-240px)}55%,to{transform:translateX(calc(100vw + 60px))}}
+.flm{animation:flk .5s ease-in-out infinite alternate}@keyframes flk{to{transform:scale(.9,1.14)}}.twk{animation:tw .4s steps(2) infinite}@keyframes tw{50%{opacity:.55}}.bl{animation:tw 1.6s ease-in-out infinite}.blk{animation:blk 4.5s infinite}@keyframes blk{0%,95%,to{transform:none}97.500%{transform:scaleY(.08)}}.arm{animation:arm 1.5s ease-in-out infinite alternate}@keyframes arm{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}.flap{animation:tw2 .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes tw2{to{transform:scaleY(.5)}}.spn{animation:sp 6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.flt{animation:bob 2s ease-in-out infinite alternate}
+.tl{transform-origin:200px 262px;animation:fan .7s cubic-bezier(.2,.9,.3,1.1) both}
+.bm{position:fixed;z-index:30;pointer-events:none;animation:bm 1.25s cubic-bezier(.1,.7,.3,1) both}.bm svg{width:100%;display:block}@keyframes bm{from{transform:scale(.2)}to{transform:translate(var(--x),var(--y)) rotate(260deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fst,.trv{display:none}}
+@keyframes bob{to{translate:0 -7px}}@keyframes fan{from{transform:scale(.2);opacity:0}}
+.hero{position:relative;isolation:isolate;background:linear-gradient(180deg,var(--s1),var(--s2) 58%,var(--s3))}.hero .w{position:relative;z-index:3;padding-top:96px}.hero h1{font-size:clamp(27px,4.4vw,42px);margin-top:14px}.b.w2{background:var(--fk)}.hero .wish{margin-top:0;max-width:none;font-size:clamp(38px,8vw,72px)}.hero .ln{margin-top:0}
+.mb{border:0;background:none;padding:0;width:min(400px,56vw);cursor:pointer;margin-bottom:22px}.mor{width:100%;display:block;overflow:visible}.mb.hop .mor{animation:hop .55s}.ph img{width:min(230px,38vw)!important;position:relative;z-index:1}.ph{gap:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+.trv{top:54%}.v-birds{top:47%}.v-kitefly,.v-balloon{top:50%}.v-rath,.v-cart{top:auto;bottom:46px}
+@media(min-width:760px){.trv{left:52%;top:16%;animation-name:pass2}.v-rath,.v-cart{top:auto}}@keyframes pass2{0%{transform:translateX(0);opacity:0}8%{opacity:.9}55%,to{transform:translateX(52vw);opacity:.9}}
+.trv{z-index:1!important}@media(max-width:759px){.trv:not(.v-rath):not(.v-cart){top:64%}}
