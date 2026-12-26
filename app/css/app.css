@@ -1,0 +1,64 @@
+@font-face{font-family:'Hind Vadodara';font-weight:400;font-display:swap;src:url(../fonts/hind-vadodara-gujarati-400-normal.woff2) format('woff2');unicode-range:U+20,U+964-965,U+A81-AF1,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:'Hind Vadodara';font-weight:400;font-display:swap;src:url(../fonts/hind-vadodara-extra-400-normal.woff2) format('woff2');unicode-range:U+2D8-2D9,U+2DB,U+3C0,U+2021,U+2030,U+2202,U+2206,U+2211,U+2219-221A,U+221E,U+2248,U+2260,U+2264-2265}
+@font-face{font-family:'Hind Vadodara';font-weight:400;font-display:swap;src:url(../fonts/hind-vadodara-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Hind Vadodara';font-weight:600;font-display:swap;src:url(../fonts/hind-vadodara-gujarati-600-normal.woff2) format('woff2');unicode-range:U+20,U+964-965,U+A81-AF1,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:'Hind Vadodara';font-weight:600;font-display:swap;src:url(../fonts/hind-vadodara-extra-600-normal.woff2) format('woff2');unicode-range:U+2D8-2D9,U+2DB,U+3C0,U+2021,U+2030,U+2202,U+2206,U+2211,U+2219-221A,U+221E,U+2248,U+2260,U+2264-2265}
+@font-face{font-family:'Hind Vadodara';font-weight:600;font-display:swap;src:url(../fonts/hind-vadodara-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Hind Vadodara';font-weight:700;font-display:swap;src:url(../fonts/hind-vadodara-gujarati-700-normal.woff2) format('woff2');unicode-range:U+20,U+964-965,U+A81-AF1,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:'Hind Vadodara';font-weight:700;font-display:swap;src:url(../fonts/hind-vadodara-extra-700-normal.woff2) format('woff2');unicode-range:U+2D8-2D9,U+2DB,U+3C0,U+2021,U+2030,U+2202,U+2206,U+2211,U+2219-221A,U+221E,U+2248,U+2260,U+2264-2265}
+@font-face{font-family:'Hind Vadodara';font-weight:700;font-display:swap;src:url(../fonts/hind-vadodara-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2212}
+
+/* OMR શીટ જેવો દેખાવ: ગુલાબી છાપકામ, સફેદ કાગળ, વાદળી પેન */
+:root{color-scheme:light;--rose:#b3154f;--bg:#fff;--tint:#fce9f0;--line:#edb9cd;--ink:#1c1a2b;--dim:#5f5468;--pen:#1f3a93;--onpen:#fff;--link:#9c1044;--ok:#13703a;--bad:#b3261e;--star:#9a6a00;--fs:16px}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1b1016;--tint:#2c1722;--line:#5d2f44;--ink:#f6ebf0;--dim:#c4adb9;--pen:#9db4ff;--onpen:#111a3a;--link:#ff9dbf;--ok:#74d79b;--bad:#ff9a90;--star:#f3c14b;}}
+:root[data-theme=light]{color-scheme:light;--rose:#b3154f;--bg:#fff;--tint:#fce9f0;--line:#edb9cd;--ink:#1c1a2b;--dim:#5f5468;--pen:#1f3a93;--onpen:#fff;--link:#9c1044;--ok:#13703a;--bad:#b3261e;--star:#9a6a00;}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1016;--tint:#2c1722;--line:#5d2f44;--ink:#f6ebf0;--dim:#c4adb9;--pen:#9db4ff;--onpen:#111a3a;--link:#ff9dbf;--ok:#74d79b;--bad:#ff9a90;--star:#f3c14b;}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.6 'Hind Vadodara',sans-serif;overflow-x:clip;padding-bottom:74px}
+h1,h2,h3,p,ul{margin:0}h1{font-size:clamp(30px,6vw,44px);line-height:1.15;font-weight:700}h2{font-size:1.4em;line-height:1.3;margin:32px 0 12px}h3{font-size:1.12em;line-height:1.4}
+a{color:var(--link)}ul{padding-inline-start:20px}li{margin:4px 0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1080px;margin:auto;padding:0 16px 32px}.grow{flex:1}.dim{color:var(--dim)}.sm{font-size:.88em}.c{text-align:center}
+.top{position:sticky;top:0;z-index:5;background:#fff;color:#0b2035;display:flex;align-items:center;padding:4px 10px 4px 12px;height:66px}
+.brand{color:#0b2035;font-weight:700;font-size:20px;line-height:1.2;text-decoration:none;display:flex;align-items:center;gap:12px}.brand img{height:56px;width:auto;flex:none}.splash{background:#fff;color:#0b2035;min-height:70vh;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px}.splash img{width:min(340px,80vw);height:auto}.ib{width:44px;height:44px;display:grid;place-items:center;color:#0b2035}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#nav{position:fixed;z-index:6;inset:auto 0 0;display:flex;background:var(--bg);border-top:1.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#nav a{flex:1;display:flex;flex-direction:column;align-items:center;padding:7px 2px 6px;font-size:13px;line-height:1.3;color:var(--dim);text-decoration:none}#nav a[aria-current]{color:var(--link);font-weight:700}#nav a.xl{display:none}
+.band{background:var(--rose);color:#fff;padding:22px 16px 28px}.band .in{max-width:1080px;margin:auto}.band p{margin-top:6px}.band a{color:#fff}
+.hero{display:grid;gap:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 20px;border:0;border-radius:23px;background:var(--pen);color:var(--onpen);font-weight:600;text-decoration:none;text-align:center}
+.btn.o{background:transparent;color:var(--pen);box-shadow:inset 0 0 0 1.5px var(--pen)}.btn.w{background:#fff;color:#8f0f3e}.btn:disabled{opacity:.45;cursor:default}.btn.sm{min-height:44px;padding:6px 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row.sp{justify-content:space-between}.mt{margin-top:14px}
+/* અઠવાડિયાની OMR */
+.omr{background:#fff;color:#1c1a2b;border-radius:6px;padding:12px 14px;border-left:14px solid #1c1a2b}
+.omr table{width:100%;border-collapse:collapse;font-size:14px}.omr th{font-weight:600;color:#9c1044;padding:2px;text-align:center}.omr th:first-child{text-align:start}.omr td{text-align:center;padding:3px}.omr tr.now th{color:#1c1a2b}
+.bub{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.6px solid #c2185b;color:#c2185b;font-size:12px;line-height:1}.bub.f{background:#1f3a93;border-color:#1f3a93;color:#1f3a93}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:3px;margin:14px -3px;scrollbar-width:thin}.tabs button,.chip{flex:none;min-height:44px;border:1.5px solid var(--line);background:transparent;border-radius:22px;padding:6px 16px}.tabs button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--pen);border-color:var(--pen);color:var(--onpen);font-weight:600}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1.5px solid var(--line)}.menu a{display:flex;gap:12px;align-items:center;padding:14px 6px;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--line);font-weight:600;line-height:1.35}.menu svg{color:var(--link)}.menu a:hover{background:var(--tint)}
+.li{border-bottom:1.5px solid var(--line);padding:16px 0}.li:first-child{border-top:1.5px solid var(--line)}
+.tag{color:var(--link);font-weight:600;font-size:.88em}.imp{background:var(--rose);color:#fff;border-radius:4px;padding:1px 8px;font-size:.82em;font-weight:600}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--pen);font-weight:600}.box{background:var(--tint);padding:12px 16px;border-radius:6px}.box h4{margin:10px 0 2px;font-size:1em}.box h4:first-child{margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stats b{display:block;font-size:1.9em;line-height:1.2;color:var(--pen)}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=date],input[type=search],input[type=number],select{width:100%;min-height:46px;border:1.5px solid var(--line);background:var(--bg);border-radius:6px;padding:8px 12px;font-size:max(16px,1em)}
+.two{display:grid;gap:0 28px}.sw{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:50px;margin:0}.sw input{width:26px;height:26px;accent-color:var(--pen);flex:none}
+.bar{height:12px;background:var(--tint);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pen)}
+/* ટેસ્ટ */
+.tbar{position:sticky;top:66px;z-index:4;background:var(--bg);border-bottom:1.5px solid var(--line);display:flex;gap:10px;align-items:center;padding:8px 0}.tbar b{font-size:1.25em;font-variant-numeric:tabular-nums}
+.q{font-size:1.18em;font-weight:600;line-height:1.5;margin:18px 0 14px;white-space:pre-line}
+.op{display:flex;gap:14px;align-items:center;width:100%;text-align:start;background:transparent;border:0;border-bottom:1.5px solid var(--line);padding:11px 4px;min-height:54px}.op i{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--rose);color:var(--link);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:15px}.op:hover:not(:disabled){background:var(--tint)}.op[aria-pressed=true] i{background:var(--pen);border-color:var(--pen);color:var(--onpen)}.op.ok i{background:var(--ok);border-color:var(--ok);color:var(--bg)}.op.no i{background:var(--bad);border-color:var(--bad);color:var(--bg)}.op.ok{font-weight:600}.op:disabled{opacity:1;cursor:default}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}.pal button{height:44px;border-radius:50%;width:44px;border:1.6px solid var(--rose);background:transparent;color:var(--link)}.pal .d{background:var(--pen);border-color:var(--pen);color:var(--onpen)}.pal .m{box-shadow:0 0 0 3px #e0a100}.pal [aria-current]{outline:3px solid var(--ink);outline-offset:1px}
+/* રમત */
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.gl button{text-align:start;border:0;background:var(--tint);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}.gl button:hover{box-shadow:inset 0 0 0 2px var(--pen)}.gl .pic{height:74px;width:100%;margin-bottom:6px}.st{color:var(--star);letter-spacing:2px}
+.map path{fill:var(--tint);stroke:var(--rose);stroke-width:1;cursor:pointer;vector-effect:non-scaling-stroke}.map path:hover{fill:var(--line)}.map path.ok{fill:var(--ok)}.map path.no{fill:var(--bad)}.map{width:100%;max-height:70vh;display:block;touch-action:manipulation}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cards button{min-height:84px;border-radius:8px;border:1.5px solid var(--line);background:var(--rose);color:#fff;padding:6px;line-height:1.3}.cards .up{background:var(--bg);color:var(--ink)}.cards .ok{background:var(--tint);color:var(--ok);font-weight:600}
+.flash{display:grid;place-items:center;min-height:230px;width:100%;background:var(--tint);border:1.5px solid var(--line);border-radius:10px;padding:24px;font-size:1.3em;font-weight:600;line-height:1.5}
+.duel{display:grid;gap:14px}.duel>div{padding:12px;border-radius:8px;background:var(--tint)}.duel .t{transform:rotate(180deg)}.duel .g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.duel button{min-height:52px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.vr{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.vr button,.vr span{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:6px;width:104px}.vr svg{width:88px;height:88px;display:block;fill:none;stroke:currentColor;stroke-width:5}.vr .ok{outline:4px solid var(--ok)}.vr .no{outline:4px solid var(--bad)}
+.big{font-size:2.6em;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}#toast.on{opacity:1}
+dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);max-width:min(440px,92vw);padding:22px}dialog::backdrop{background:#1c1a2b99}
+@media(min-width:760px){.hero{grid-template-columns:1.15fr 1fr;align-items:center}.menu{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}.two{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){body{padding:0 0 0 210px}.top{margin-left:-210px}#nav{inset:66px auto 0 0;width:210px;flex-direction:column;border:0;border-right:1.5px solid var(--line);padding:12px 0;overflow:auto}#nav a,#nav a.xl{display:flex;flex:none;flex-direction:row;gap:12px;font-size:16px;padding:10px 18px}#nav a[aria-current]{background:var(--tint)}#toast{bottom:28px}}
+@media(max-width:420px){.stats b{font-size:1.5em}.stats{font-size:.86em}}

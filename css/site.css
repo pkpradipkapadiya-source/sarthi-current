@@ -1,0 +1,26 @@
+@font-face{font-family:'Hind Vadodara';font-weight:400;font-display:swap;src:url(../fonts/hind-vadodara-gujarati-400-normal.woff2) format('woff2');unicode-range:U+20,U+964-965,U+A81-AF1,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:'Hind Vadodara';font-weight:400;font-display:swap;src:url(../fonts/hind-vadodara-extra-400-normal.woff2) format('woff2');unicode-range:U+2D8-2D9,U+2DB,U+3C0,U+2021,U+2030,U+2202,U+2206,U+2211,U+2219-221A,U+221E,U+2248,U+2260,U+2264-2265}
+@font-face{font-family:'Hind Vadodara';font-weight:400;font-display:swap;src:url(../fonts/hind-vadodara-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Hind Vadodara';font-weight:600;font-display:swap;src:url(../fonts/hind-vadodara-gujarati-600-normal.woff2) format('woff2');unicode-range:U+20,U+964-965,U+A81-AF1,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:'Hind Vadodara';font-weight:600;font-display:swap;src:url(../fonts/hind-vadodara-extra-600-normal.woff2) format('woff2');unicode-range:U+2D8-2D9,U+2DB,U+3C0,U+2021,U+2030,U+2202,U+2206,U+2211,U+2219-221A,U+221E,U+2248,U+2260,U+2264-2265}
+@font-face{font-family:'Hind Vadodara';font-weight:600;font-display:swap;src:url(../fonts/hind-vadodara-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Hind Vadodara';font-weight:700;font-display:swap;src:url(../fonts/hind-vadodara-gujarati-700-normal.woff2) format('woff2');unicode-range:U+20,U+964-965,U+A81-AF1,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:'Hind Vadodara';font-weight:700;font-display:swap;src:url(../fonts/hind-vadodara-extra-700-normal.woff2) format('woff2');unicode-range:U+2D8-2D9,U+2DB,U+3C0,U+2021,U+2030,U+2202,U+2206,U+2211,U+2219-221A,U+221E,U+2248,U+2260,U+2264-2265}
+@font-face{font-family:'Hind Vadodara';font-weight:700;font-display:swap;src:url(../fonts/hind-vadodara-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2212}
+
+
+:root{--rose:#b3154f;--ink:#1c1a2b;--pen:#1f3a93;--tint:#fce9f0;--line:#edb9cd}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#fff;font:400 17px/1.65 'Hind Vadodara',sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}h1{font-size:clamp(34px,6vw,54px);line-height:1.15;font-weight:700}h2{font-size:clamp(26px,4vw,36px);line-height:1.25}h3{font-size:1.2em;line-height:1.4}
+a{color:#9c1044}:focus-visible{outline:3px solid var(--pen);outline-offset:3px}img{max-width:100%;height:auto;display:block}
+.w{max-width:1120px;margin:auto;padding:0 18px}header .w{display:flex;align-items:center;gap:18px;min-height:78px}header img{height:64px;width:auto}header nav{margin-inline-start:auto;display:flex;gap:20px}header nav a{color:#0b2035;text-decoration:none;font-weight:600;padding:10px 0}
+.hero{background:var(--rose);color:#fff}.hero .w{display:grid;gap:34px;padding-block:44px 0}.hero p{font-size:1.12em;margin-top:14px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.b{display:inline-flex;align-items:center;min-height:50px;padding:10px 24px;border-radius:25px;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer;background:var(--pen);color:#fff}.b.w2{background:#fff;color:#8f0f3e}.b.o{background:transparent;color:var(--pen);box-shadow:inset 0 0 0 1.5px var(--pen)}
+.ph{display:flex;justify-content:center;gap:16px;align-items:flex-end}.ph img{width:min(250px,44vw);border:7px solid #1c1a2b;border-bottom:0;border-radius:26px 26px 0 0}.ph img+img{margin-top:50px;width:min(220px,38vw)}
+section{padding:56px 0}.g{display:grid;gap:26px 40px;margin-top:26px}.g>div{border-top:2px solid var(--rose);padding-top:14px}
+.try{background:var(--tint)}.try button.op{display:flex;gap:14px;align-items:center;width:100%;min-height:54px;background:transparent;border:0;border-bottom:1.5px solid var(--line);font:inherit;color:inherit;text-align:start;cursor:pointer;padding:9px 4px}.op i{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--rose);color:#9c1044;display:grid;place-items:center;font-style:normal;font-weight:600}.op.ok i{background:#13703a;border-color:#13703a;color:#fff}.op.no i{background:#b3261e;border-color:#b3261e;color:#fff}.op:disabled{cursor:default}
+.two{display:grid;gap:34px}ol{padding-inline-start:24px}li{margin:8px 0}.shot{border:1.5px solid var(--line);border-radius:14px;max-width:280px;margin:auto}
+footer{background:#0b2035;color:#fff;padding:36px 0}footer a{color:#fff}footer .w{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(min-width:800px){.hero .w{grid-template-columns:1.1fr 1fr;align-items:end}.hero .t{padding-bottom:56px}.g{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr;align-items:start}}
+@media(max-width:560px){header nav a:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
