@@ -44,5 +44,18 @@
 "01-26":[["પ્રજાસત્તાક દિવસ","1950માં બંધારણ અમલમાં આવ્યું."]],
 "01-30":[["શહીદ દિવસ","1948માં ગાંધીજીનું અવસાન."]]
 },
-"social":[["સારથિ ડિજિટલ ક્લાસરૂમ એપ","કોર્સ અને પુસ્તકો","https://play.google.com/store/apps/details?id=com.sarthiacademy.courses"],["WhatsApp","7202906858","https://wa.me/917202906858"]]
+"channel":"https://www.youtube.com/@sarthiacademy",
+"videos":[
+{"id": "MZ2sgDbToWw", "t": "મુખ્ય સેવિકા ભરતી 2026, 100 Marks ના IMP પ્રશ્નો, P.K. Sir", "g": "મેગા રિવિઝન", "at": "2026-12-27T11:00"},
+{"id": "bVCjYaSxDxQ", "t": "CCE Group-B Mains, 30 દિવસમાં તૈયારી કેવી રીતે કરવી? P.K. Sir", "g": "CCE", "at": "2026-12-28T21:30"},
+{"id": "Obstf2gxJRY", "t": "CCE 2.0, 10 મહિનાનું IMP Current Affairs એક જ લેક્ચરમાં, Yash Datta Sir", "g": "કરંટ અફેર્સ", "len": "5:01:08"},
+{"id": "Jwrqh-Bgab4", "t": "ગુજરાતી મેગા લેક્ચર 2026, સંપૂર્ણ રિવિઝન, Vaghela Sir", "g": "ગુજરાતી", "len": "2:25:46"},
+{"id": "oG72qaJQ7aM", "t": "સંપૂર્ણ ગણિત એક જ લેક્ચરમાં, Yash Patel Sir", "g": "ગણિત", "len": "9:00:40"},
+{"id": "YkM3LpNxw7s", "t": "60 ગુણનું સંપૂર્ણ Reasoning એક જ લેક્ચરમાં, Dalvadi Sir", "g": "રીઝનિંગ", "len": "10:57:00"},
+{"id": "vbm89X4886w", "t": "CCE 2.0 Prelims English Mega Lecture, P.K. Sir", "g": "English", "len": "8:10:26"},
+{"id": "cN1MMtrfgqE", "t": "ગ્રામ સેવક મેગા લેક્ચર, GPSSB પરીક્ષા તૈયારી", "g": "મેગા રિવિઝન", "len": "8:01:21"},
+{"id": "aah_95UQrak", "t": "ભારતીય નાગરિકત્વ શું છે?", "g": "બંધારણ", "len": "18:57"},
+{"id": "d5_FcfweKBo", "t": "CCE Group A અને B Strategy 2026", "g": "CCE", "len": "39:33"}
+],
+"social":[["YouTube","Sarthi Academy By PK Sir","https://www.youtube.com/@sarthiacademy"],["સારથિ ડિજિટલ ક્લાસરૂમ એપ","કોર્સ અને પુસ્તકો","https://play.google.com/store/apps/details?id=com.sarthiacademy.courses"],["WhatsApp","7202906858","https://wa.me/917202906858"]]
 }

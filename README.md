@@ -12,3 +12,5 @@
 APK ની signing key કે પાસવર્ડ અહીં મૂકવા નહીં.
 
 ભારતનો નકશો: Victor Cazanave (svg-maps), CC BY 4.0. ગુજરાતનો નકશો: svgmap-gujarat, ISC. અક્ષર: Hind Vadodara, SIL OFL 1.1.
+
+- `tools/videos.py`: YouTube વિડિયો પરીક્ષા અને વિષય પ્રમાણે ગોઠવે છે. ખોટા ફોલ્ડરનો સુધારો `tools/fix.json` માં.
