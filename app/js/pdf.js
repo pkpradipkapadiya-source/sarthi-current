@@ -4,10 +4,10 @@ async function makePDF(title,sub,blocks,name){
   await Promise.all([400,700].map(w=>document.fonts.load(`${w} 25px ${F}`,'ગુજરાતી Aa1')));
   const lg=new Image();lg.src='img/logo.png';await lg.decode().catch(()=>{});const logo=(g,X,Y,h)=>{if(lg.naturalWidth)g.drawImage(lg,X,Y,h*lg.naturalWidth/lg.naturalHeight,h)};
   const pages=[];let c,x,y;
-  const page=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#b3154f';x.fillRect(0,0,W,16);pages.push(c);y=M};
+  const page=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#0a5c63';x.fillRect(0,0,W,16);pages.push(c);y=M};
   const wrap=(t,f,w)=>{x.font=f;const L=[];for(const para of String(t).split('\n')){let l='';for(const s of para.split(' ')){const n=l?l+' '+s:s;if(x.measureText(n).width>w&&l){L.push([l,0]);l=s}else l=n}L.push([l,1])}return L};
-  const S={h:[`700 31px ${F}`,42,'#b3154f',26,0],p:[`400 25px ${F}`,38,'#1c1a2b',5,0],b:[`400 25px ${F}`,38,'#1c1a2b',4,28],k:[`700 25px ${F}`,38,'#1f3a93',8,0],q:[`700 25px ${F}`,38,'#1c1a2b',18,0]};
-  page();x.fillStyle='#b3154f';x.fillRect(0,0,W,190);x.fillStyle='#fff';x.font=`700 52px ${F}`;x.fillText(title,M,92);x.font=`400 28px ${F}`;x.fillText(sub,M,144);x.fillStyle='#fff';x.fillRect(W-M-310,14,310,162);logo(x,W-M-300,20,150*Math.min(1,290/150*lg.naturalHeight/(lg.naturalWidth||1)));y=226;
+  const S={h:[`700 31px ${F}`,42,'#0a5c63',26,0],p:[`400 25px ${F}`,38,'#1c1a2b',5,0],b:[`400 25px ${F}`,38,'#1c1a2b',4,28],k:[`700 25px ${F}`,38,'#5b2a86',8,0],q:[`700 25px ${F}`,38,'#1c1a2b',18,0]};
+  page();x.fillStyle='#0a5c63';x.fillRect(0,0,W,190);x.fillStyle='#fff';x.font=`700 52px ${F}`;x.fillText(title,M,92);x.font=`400 28px ${F}`;x.fillText(sub,M,144);x.fillStyle='#fff';x.fillRect(W-M-310,14,310,162);logo(x,W-M-300,20,150*Math.min(1,290/150*lg.naturalHeight/(lg.naturalWidth||1)));y=226;
   for(const group of blocks){
     const ln=group.map(([k,t])=>{const s=S[k];return{s,k,L:wrap(t,s[0],W-2*M-s[4])}});
     const h=ln.reduce((a,b)=>a+b.s[3]+b.L.length*b.s[1],0);
