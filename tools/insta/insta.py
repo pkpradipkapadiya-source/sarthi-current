@@ -18,5 +18,5 @@ if err:sys.exit('ERROR '+'; '.join(err))
 M='જાન્યુઆરી ફેબ્રુઆરી માર્ચ એપ્રિલ મે જૂન જુલાઈ ઑગસ્ટ સપ્ટેમ્બર ઑક્ટોબર નવેમ્બર ડિસેમ્બર'.split();y,m,k=d.split('-')
 Q=[l[:l.rfind('?')+1] for t in sorted(I,key=lambda t:-(t.get('top') or 0)) for l in t.get('line',[]) if '?' in l]
 Q=min(Q[:6],key=len) if Q else ''
-c=f'{int(k)} {M[int(m)-1]} {y}નું કરંટ અફેર્સ\n\nઆજના {len(I)} મુદ્દા, દરેક સાથે પરીક્ષામાં પૂછાય તેવો એક પ્રશ્ન અને જવાબ. સ્વાઇપ કરીને વાંચો અને રિવિઝન માટે સેવ કરી રાખો.\n\n'+(f'આજનો સવાલ: {Q} જવાબ કોમેન્ટમાં લખો.\n\n' if Q else '')+'ટેસ્ટ, PDF મટીરિયલ અને રોજનું કરંટ અફેર્સ: Play Store માં Sarthi Digital Classroom એપ.\nવધુ માહિતી: 7202906858\n\n#CurrentAffairsGujarati #GSSSB #GPSC #GujaratPolice #SarthiDigitalClassroom'
+c=f'{int(k)} {M[int(m)-1]} {y}નું કરંટ અફેર્સ\n\nઆજના {len(I)} મુદ્દા, દરેક સાથે પરીક્ષામાં પૂછાય તેવો એક પ્રશ્ન અને જવાબ. સ્વાઇપ કરીને વાંચો અને રિવિઝન માટે સેવ કરી રાખો.\n\nઆ માહિતી પરીક્ષાની તૈયારી કરતા તમારા મિત્રો સુધી પણ પહોંચાડો, પોસ્ટ શેર કરો.\n\n'+(f'આજનો સવાલ: {Q} જવાબ કોમેન્ટમાં લખો.\n\n' if Q else '')+'ટેસ્ટ, PDF મટીરિયલ અને રોજનું કરંટ અફેર્સ: Play Store માં Sarthi Digital Classroom એપ.\nવધુ માહિતી: 7202906858\n\n#CurrentAffairsGujarati #GSSSB #GPSC #GujaratPolice #SarthiDigitalClassroom'
 open(f'{o}/{d}-caption.txt','w',encoding='utf-8').write(c);print(len(S),'slides',fit);print(c)
