@@ -32,8 +32,33 @@ async function makePDF(doc,name){
   const LH=37,bl=(A,w)=>A.map(t=>lay(words(t),25,w-30)),bh=A=>A.reduce((a,L)=>a+L.length*LH+5,0),bd=(A,X,Y,w,col)=>{for(const L of A){arrow(X,Y+17,col);Y=put(L,X+30,Y,25,w-30,LH)+5}return Y};
   const sub=(t,X,Y)=>{star(X+11,Y+19);x.font=ft(29);x.fillStyle=C.g;x.fillText(t,X+32,Y+29);x.fillStyle='#81c784';x.fillRect(X+32,Y+40,x.measureText(t).width,1.8);return Y+52};
   const wrapT=(t,z,w)=>{x.font=ft(z);const L=[];let l='';for(const s of t.split(' ')){const n=l?l+' '+s:s;if(l&&x.measureText(n).width>w){L.push(l);l=s}else l=n}L.push(l);return L};
-  // ખાલી જગ્યા વધે ત્યાં વિદ્યાર્થીની નોંધ માટે લીટી
-  const note=()=>{if(BOT-y<230)return;let q=sub('મારી નોંધ',M,y)+34;x.setLineDash([2,6]);x.strokeStyle='#90a4bf';x.lineWidth=1.5;for(;q<BOT-6;q+=48){x.beginPath();x.moveTo(M,q);x.lineTo(R,q);x.stroke()}x.setLineDash([])};
+  // ખાલી જગ્યામાં રમત અને રિવિઝન. દરેક વિભાગ એક PDF માં એક જ વાર, જેટલી જગ્યા હોય તે પ્રમાણે
+  const Fu=doc.fun||{},AC={'ગુજરાત':'#2e7d32','ભારત':'#d8590a','વિશ્વ':'#1565c0'},done={};let sd=[...(doc.date+doc.title)].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
+  const rn=n=>{sd=(Math.imul(sd,1664525)+1013904223)>>>0;return Math.floor(sd/4294967296*n)},mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rn(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+  const fit=(t,X,Y,z,w,b,col,al='left',mn=15)=>{x.font=f(z,b);while(z>mn&&x.measureText(t).width>w)x.font=f(--z,b);if(x.measureText(t).width>w){while(t.length>4&&x.measureText(t+'…').width>w)t=t.slice(0,-1);t=t.trim()+'…'}x.fillStyle=col;x.textAlign=al;x.fillText(t,X,Y);x.textAlign='left'};
+  const flip=(t,Y)=>{x.save();x.translate(W/2,Y);x.rotate(Math.PI);x.textAlign='center';let z=18;x.font=f(z);while(z>12&&x.measureText(t).width>CW-30)x.font=f(--z);x.fillStyle=C.s;x.fillText(t,0,6);x.restore()};
+  const QA=(Fu.qa||[]).filter(q=>q[0]&&q[1]),cut=s=>s.match(/(?:[ક-હ]\u0ACD)*[ક-હ][\u0A81-\u0A83\u0ABC\u0ABE-\u0ACD]*|[અ-ઔ][\u0A81-\u0A83]*/g)||[];
+  // દરેક: જગ્યા s મળે તો ઊંચાઈ આપે, નહીં તો 0; પછી દોરે
+  const FN={
+    tree:[s=>{const n=Math.min((Fu.tree||[]).length,Math.floor((s-84)/47));return n>=5?84+n*47:0},(h,s)=>{let T=Fu.tree.map((t,i)=>({...t,i}));const n=Math.round((h-84)/47);if(T.length>n)T=[...T].sort((a,b)=>(b.top||0)-(a.top||0)||a.i-b.i).slice(0,n);const G=Object.keys(AC).map(a=>[a,T.filter(t=>t.a===a).sort((p,q)=>p.i-q.i)]).filter(g=>g[1].length);
+      let q=sub('સ્મૃતિ નકશો: '+(Fu.tree.length>n?'મહત્વના મુદ્દા':'આખો દિવસ એક નજરે'),M,y)+14;const cy=q+n*47/2,rx=M+76;let r=q;
+      for(const[a,L]of G){const gy=r+L.length*47/2,px=M+200,pw=130;x.lineWidth=5;x.strokeStyle=AC[a];x.beginPath();x.moveTo(rx+60,cy);x.bezierCurveTo(rx+110,cy,px-50,gy,px,gy);x.stroke();
+        L.forEach((t,k)=>{const ly=r+k*47+23;x.lineWidth=2.2;x.beginPath();x.moveTo(px+pw,gy);x.bezierCurveTo(px+pw+40,gy,px+pw+22,ly,px+pw+66,ly);x.stroke();x.beginPath();x.arc(px+pw+70,ly,5,0,7);x.fillStyle=AC[a];x.fill();const X=px+pw+86,w=R-X;x.font=f(24,1);const aw=Math.min(x.measureText(t.k).width,w*.4);fit(t.k,X,ly+8,24,w*.4,1,C.p);fit(t.t,X+aw+14,ly+7,20,w-aw-14,0,C.i)});
+        box(px,gy-24,pw,48,AC[a],0,24);fit(a,px+pw/2,gy+8,24,pw-16,1,'#fff','center');r+=L.length*47}
+      x.beginPath();x.arc(rx,cy,66,0,7);x.fillStyle=C.g;x.fill();x.lineWidth=5;x.strokeStyle='#fbc02d';x.stroke();const D=doc.date.split(' ');fit(D[0],rx,cy+4,46,100,1,'#fff','center');fit(D.slice(1,2).join(' ')||'',rx,cy+34,21,110,1,'#fff59d','center')}],
+    num:[s=>{const N=FN.nl(),r=Math.min(2,Math.floor(N.length/3),Math.floor((s-58)/160));return r>0?58+r*160:0},h=>{const N=FN.nl().slice(0,Math.round((h-58)/160)*3),w=(CW-36)/3,P=[['#e8f5e9','#43a047'],['#fff3e0','#fb8c00'],['#e3f2fd','#1e88e5']];let q=sub('આંકડા બોલે છે',M,y)+6;N.forEach((o,i)=>{const X=M+(i%3)*(w+18),Y=q+Math.floor(i/3)*160,c=P[(i+Math.floor(i/3))%3];box(X,Y,w,146,c[0],c[1],18);fit(o[1],X+w/2,Y+52,44,w-28,1,c[1]==='#fb8c00'?'#b85c00':c[1]==='#43a047'?C.g:'#0d47a1','center',20);let L=lay(words(o[0]),19,w-30);let z=19;while(L.length>3&&z>14)L=lay(words(o[0]),--z,w-30);L.slice(0,3).forEach((r,k)=>{x.font=f(z);const t=r.l.map(m=>m[0]).join(' ');x.fillStyle=C.i;x.textAlign='center';x.fillText(t,X+w/2,Y+84+k*24);x.textAlign='left'})})}],
+    days:[()=>{const A=(Fu.days||[]).map(d=>lay(words(d[0]+': '+d[1]),25,CW-92));return A.length?58+A.reduce((a,L)=>a+L.length*LH+10,0)+26:0},h=>{const A=Fu.days.map(d=>lay(words(d[0]+': '+d[1]),25,CW-92));let q=sub('ઇતિહાસમાં આ જ તારીખે',M,y)+4;box(M,q,CW,h-62,'#f3e8fb','#a56cc9',18);q+=12;x.fillStyle='#c9a3df';x.fillRect(M+31,q+18,3,h-62-60);for(const L of A){x.beginPath();x.arc(M+32,q+19,9,0,7);x.fillStyle='#7b1fa2';x.fill();x.lineWidth=3;x.strokeStyle='#fff';x.stroke();q=put(L,M+62,q,25,CW-92,LH)+10}}],
+    prev:[s=>{const A=FN.pl(s);return A.length>1?58+A.reduce((a,o)=>a+qh(o)+8,0)+26:0},(h,s)=>{const A=FN.pl(s);let q=sub('ગઈકાલનું યાદ છે? '+(Fu.pd||''),M,y)+4;box(M,q,CW,h-62,'#e6f2fd','#64a8e0',18);q+=12;for(const o of A){arrow(M+24,q+17,'#1e88e5');q=qd(o,M+54,q,CW-84)+8}}],
+    match:[s=>FN.ml().length===5&&s>=430?430:0,()=>{const A=FN.ml(),B=mix(A.map((_,i)=>i)),l=690,r=CW-l-90;let q=sub('જોડકાં જોડો',M,y)+6;A.forEach((o,i)=>{const Y=q+i*64;box(M,Y,l,54,'#fffde7','#f0b429',12);fit((i+1)+'.  '+o[0],M+16,Y+35,23,l-30,0,C.n);x.fillStyle=C.o;for(const X of[M+l+14,M+l+76]){x.beginPath();x.arc(X,Y+27,6,0,7);x.fill()}box(M+l+90,Y,r,54,'#e8f5e9','#66bb6a',12);fit('ABCDE'[i]+'.  '+A[B[i]][1],M+l+106,Y+35,23,r-30,1,C.g)});flip('જવાબ:  '+A.map((_,i)=>(i+1)+' '+'ABCDE'[B.indexOf(i)]).join('   '),q+5*64+18)}],
+    word:[s=>FN.wl().length>=4&&s>=560?560:0,()=>{const L=FN.wl().slice(0,6),n=9,z=50,g=Array.from({length:n},()=>Array(n).fill('')),pl=[];for(const o of L){let ok=0;for(let t=0;t<300&&!ok;t++){const v=rn(2),a=rn(n),b=rn(n-o.c.length+1),P=o.c.map((c,k)=>v?[b+k,a,c]:[a,b+k,c]);if(P.every(([r,c,h])=>!g[r][c]||g[r][c]===h)){P.forEach(([r,c,h])=>g[r][c]=h);ok=1}}if(ok)pl.push(o)}
+      const pool=[...new Set(L.flatMap(o=>o.c).concat('ક મા ત રી ન પ સ વિ લ ગો દ યા બ'.split(' ')))];let q=sub('શબ્દ શોધ: જવાબ ખાનામાં છુપાયા છે',M,y)+8;box(M,q,n*z,n*z,'#fffde7','#f0b429',10);x.strokeStyle='#f3d98a';x.lineWidth=1.2;for(let k=1;k<n;k++){x.beginPath();x.moveTo(M+k*z,q);x.lineTo(M+k*z,q+n*z);x.moveTo(M,q+k*z);x.lineTo(M+n*z,q+k*z);x.stroke()}
+      for(let r=0;r<n;r++)for(let c=0;c<n;c++)fit(g[r][c]||pool[rn(pool.length)],M+c*z+z/2,q+r*z+34,25,z-6,1,C.n,'center',12);
+      let Y=q+2;const X=M+n*z+34,w=R-X;pl.forEach((o,i)=>{const t=lay(words((i+1)+'. '+o.q),22,w);if(Y+t.length*32<=q+n*z+4)Y=put(t,X,Y,22,w,32)+10});flip('જવાબ:  '+pl.map((o,i)=>(i+1)+'. '+o.c.join('')).join('   '),q+n*z+20)}],
+    nl:()=>QA.filter(q=>/[0-9]/.test(q[1])&&q[1].length<=17),
+    ml:()=>{const s=new Set(),A=QA.filter(q=>q[0].length<=72&&q[1].length<=24&&!s.has(q[1])&&s.add(q[1]));return A.filter((_,i)=>A.length<9||i%2===0).slice(0,5)},
+    wl:()=>{const s=new Set();return QA.map(q=>({q:q[0],c:cut(q[1]),a:q[1]})).filter(o=>/^[\u0A80-\u0AFF]+$/.test(o.a)&&o.c.join('')===o.a&&o.c.length>=3&&o.c.length<=8&&!s.has(o.a)&&s.add(o.a))},
+    pl:s=>{const A=[];let h=84;for(const p of(Fu.prev||[]).slice(0,14)){const o=qa(p[0],p[1],CW-84);if(h+qh(o)+8>s)break;h+=qh(o)+8;A.push(o)}return A}};
+  const note=last=>{for(const k of last==='line'?['word','days','match','prev','num']:last==='mcq'?['match','days','prev','word','num']:last?['tree','num','word','days','match','prev']:['num','days','prev','match','word']){if(done[k])continue;const s=BOT-y,h=FN[k][0](s);if(h&&h<=s){done[k]=1;FN[k][1](h,s);y+=h+26}}};
   // પહેલું પાનું
   const cover=()=>{logo(W/2-90*LR,112,180);y=324;x.font=f(24,1);const a='by P.K Sir  |  ',b='Contact: 7202906858',wa=x.measureText(a).width,X=W/2-(wa+x.measureText(b).width)/2;x.fillStyle=C.n;x.fillText(a,X,y);x.fillStyle='#c62828';x.fillText(b,X+wa,y);lk.push([X,y-26,520,36,'https://wa.me/917202906858']);
     x.textAlign='center';x.font=ft(58);x.fillStyle=C.g;x.fillText(doc.title,W/2,y+76);const w=x.measureText(doc.title).width;x.font=f(29);x.fillStyle=C.i;x.fillText(doc.date,W/2,y+134);x.textAlign='left';wavy(W/2-w/2,y+95,w);tape('GPSC | GSSSB | GPSSB | પોલીસ | TET',W/2,y+180,24);y+=226};
@@ -56,7 +81,7 @@ async function makePDF(doc,name){
       if(ch){await room(ch);const y1=y;cols.forEach((k,j)=>{const X=M+j*(half+44);bd(CL[j],X,sub(k[0],X,y1)+4,cw)});y+=ch}
       if(oh){await room(oh);yellow(y,oh);x.font=ft(27);x.fillStyle=C.o;x.fillText('[પરીક્ષા માટે યાદ રાખો]',M+40,y+41);x.fillRect(M+40,y+50,x.measureText('[પરીક્ષા માટે યાદ રાખો]').width,1.8);let q=y+60;for(const o of O){arrow(M+40,q+17);q=qd(o,M+70,q,CW-100)+8}y+=oh}
       y+=50}
-    note();
+    note(1);
   }
   if(doc.type==='line'){
     head='વન લાઇનર';const X=M+90,w=CW-120,L=doc.items.map(o=>qa(o[0],o[1],w)),hh=o=>qh(o)+20;let i=0;
@@ -66,6 +91,7 @@ async function makePDF(doc,name){
     head='MCQ, સાચો જવાબ ઘાટા અક્ષરે';const g=14,cw=(CW-g*3)/2,iw=cw-32,mk=(q,n)=>{const ql=lay(words(n+'. '+q.q,1),25,iw),op=q.o.map((o,k)=>lay(words(`(${'ABCD'[k]}) ${o}`,k===q.a).map(z=>[z[0],k===q.a]),25,iw)),two=op.every(o=>o.length===1&&o[0].w<iw/2-14);return{ql,op,two,h:ql.length*35+(two?2:op.reduce((a,o)=>a+o.length,0))*35+36}},Q=doc.items.map((q,i)=>mk(q,i+1)),rows=[];for(let i=0;i<Q.length;i+=2)rows.push([Q[i],Q[i+1],Math.max(Q[i].h,Q[i+1]?.h||0)]);let i=0;
     while(i<rows.length){let h=g,j=i;while(j<rows.length&&y+h+rows[j][2]+g<=BOT)h+=rows[j++][2]+g;if(j===i){await np();continue}box(M,y,CW,h,'#fffffd','#388e3c',14);let q=y+g;for(;i<j;i++){rows[i].slice(0,2).forEach((m,k)=>{if(!m)return;const X=M+g+k*(cw+g);box(X,q,cw,rows[i][2],'#fff',C.l,12);let z=put(m.ql,X+16,q+14,25,iw,35)+4;m.op.forEach((o,n)=>{if(m.two)put(o,X+16+(n%2)*iw/2,z+(n>>1)*35,25,iw/2,35);else z=put(o,X+16,z,25,iw,35)})});q+=rows[i][2]+g}y+=h;if(i<rows.length)await np()}
   }
+  if(doc.type!=='news'){y+=34;note(doc.type)}
   await end();
   const parts=[],off=[];let len=0;const enc=new TextEncoder(),add=b=>{if(typeof b==='string')b=enc.encode(b);parts.push(b);len+=b.length},obj=(n,b)=>{off[n]=len;add(n+' 0 obj\n');b.forEach(add);add('\nendobj\n')};
   add('%PDF-1.4\n');const n=pages.length,px=v=>(v*595/W).toFixed(1);obj(1,['<</Type/Catalog/Pages 2 0 R>>']);obj(2,[`<</Type/Pages/Count ${n}/Kids[${pages.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`]);
