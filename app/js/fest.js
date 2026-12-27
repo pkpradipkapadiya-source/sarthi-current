@@ -3,8 +3,8 @@ const Fest=(()=>{
 const Z=n=>String(n).padStart(2,'0'),ISO=d=>d.getFullYear()+'-'+Z(d.getMonth()+1)+'-'+Z(d.getDate()),DT=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},GAP=(a,b)=>Math.round((DT(b)-DT(a))/864e5);
 // s: આકાશ, a b c: પાનાના પટ્ટાના રંગ, k: ચમક, sl: ક્ષિતિજ, g: તોરણ, f: ખરતી વસ્તુ, h: ટોપી, i: હાથમાં, l r: ડાબે જમણે, t: પસાર થતું વાહન
 const T={
-mor:{s:['#05323f','#0a6560','#2f9a6b'],a:'#05323f',b:'#0a6560',c:'#14804f',k:'#f7bd2a',sl:'pol',g:'toran',f:'feather',h:'',i:'book',l:'books',r:'lamp',t:'rath'},
-navu:{s:['#1b1147','#4a2380','#b0467e'],a:'#1f1450',b:'#4a2380',c:'#8a2f72',k:'#ffd15c',sl:'city',g:'bulb',f:'conf',h:'party',i:'spark',l:'gift',r:'num',t:'balloon'},
+mor:{s:['#0a2458','#0c4a9e','#2f8be6'],a:'#0a2458',b:'#0c4a9e',c:'#1976d2',k:'#f7bd2a',sl:'pol',g:'toran',f:'feather',h:'',i:'book',l:'books',r:'lamp',t:'rath'},
+navu:{s:['#081a4a','#11439f','#3f8be0'],a:'#081a4a',b:'#11439f',c:'#1f6fd0',k:'#ffd15c',sl:'city',g:'bulb',f:'conf',h:'party',i:'spark',l:'gift',r:'num',t:'balloon'},
 uttarayan:{s:['#0b4f8f','#1c77b8','#f0a04b'],a:'#0b3f78',b:'#14649f',c:'#b0541c',k:'#ffd84d',sl:'pol',g:'kites',f:'kite',h:'shade',i:'kite',l:'firki',r:'undhiyu',t:'kitefly'},
 tiranga:{s:['#0d2a5c','#1c4f8f','#c2611a'],a:'#0d2a5c',b:'#1b4c84',c:'#12703c',k:'#ffb35c',sl:'city',g:'tri',f:'tri',h:'safa',i:'flag',l:'law',r:'chakra',t:'birds'},
 vasant:{s:['#6b4a00','#9a6a06','#e0a51f'],a:'#5c4000',b:'#855a00',c:'#a8701a',k:'#ffe27a',sl:'hill',g:'toran',f:'petal',h:'',i:'book',l:'books',r:'lotus',t:'butter'},

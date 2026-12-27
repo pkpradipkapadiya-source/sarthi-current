@@ -26,7 +26,10 @@ const IC={fest:'M4 4c4 4 12 4 16 0M8 6.500v6M16 6.500v6M12 7.500V12M12 12c3 4 4 
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 // ડેટા
 const D={news:{}};
-const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()};
+// વચન t મિલિસેકન્ડમાં પૂરું ન થાય કે તૂટે તો d આપે, જેથી કંઈ અટકે નહીં
+const soft=(p,t,d)=>Promise.race([Promise.resolve(p).catch(()=>d),new Promise(r=>setTimeout(()=>r(d),t))]);
+const nap=t=>new Promise(r=>setTimeout(r,t));
+const get=async(u,n=3)=>{for(let i=1;;i++){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000+i*4000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw Error(r.status+' '+u);return await r.json()}finally{clearTimeout(t)}}catch(e){if(i>=n||/^404/.test(e.message))throw e;await nap(500*i)}}};
 function toQ(line,id,sub,r){const[q,a,b,c,d,e]=line.split('|');const o=mix([a,b,c,d],r||rng(id));return{id,sub,q,o,a:o.indexOf(a),e}}
 const bank=id=>{if(id==='ganit')return Array.from({length:25},mathQ);if(id==='reasoning')return Array.from({length:25},reasonQ);const s=D.mcq.find(x=>x.id===id);return s.q.map((l,i)=>toQ(l,id+i,s.name))};
 const allQ=()=>D.mcq.flatMap(s=>bank(s.id));
