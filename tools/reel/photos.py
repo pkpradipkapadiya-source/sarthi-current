@@ -1,6 +1,7 @@
 """ફ્રી લાઇસન્સવાળા સાચા ફોટા (Wikimedia Commons).
 શોધ:   python3 tools/reel/photos.py search OUTDIR n1="Gujarat Vidhan Sabha building" n2="..."   -> OUTDIR/cand.json, OUTDIR/sheet-*.jpg (નંબર સાથે)
-પસંદગી: python3 tools/reel/photos.py pick OUTDIR n1=2:"ગ્વાલિયરનો કિલ્લો|જવાબ નીચે આવતી એક લીટીની સમજૂતી (વૈકલ્પિક)" ...                              -> OUTDIR/n1.jpg ..., OUTDIR/photos.json"""
+પસંદગી: python3 tools/reel/photos.py pick OUTDIR n1=2:"ગ્વાલિયરનો કિલ્લો|જવાબ નીચે આવતી એક લીટીની સમજૂતી (વૈકલ્પિક)" ...                              -> OUTDIR/n1.jpg ..., OUTDIR/photos.json   (બીજા મુદ્દાનો ફોટો: n4=n8.4:"...")
+એપમાં:  python3 tools/reel/photos.py app OUTDIR 2026-12-27   -> app/img/news/<તારીખ>-<id>.jpg અને news/<તારીખ>.json માં "img"; 30 દિવસથી જૂના ફોટા કાઢે છે"""
 import sys,os,json,re,time,html,urllib.request,urllib.parse
 import cv2,numpy as np
 UA={'User-Agent':'SarthiCurrentReel/1.0 (https://pkpradipkapadiya-source.github.io/sarthi-current/)'}
@@ -32,8 +33,25 @@ def search(q):
   m=i.get('extmetadata',{});L=m.get('LicenseShortName',{}).get('value','');a=re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>','',m.get('Artist',{}).get('value','')))).strip()
   if i['mime']=='image/jpeg' and i['width']>=900 and 1.1<i['width']/i['height']<2.4 and OK.match(L):o.append(dict(title=g['title'][5:],lic=L,by=a[:40],src='Wikimedia Commons',url=i.get('thumburl') or i['url'],page=i['descriptionurl']))
  return o[:12]
+def toapp(o,d):
+ import glob,datetime
+ R=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'));N=f'{R}/app/data/news/{d}.json';G=f'{R}/app/img/news';os.makedirs(G,exist_ok=True);J=json.load(open(N,encoding='utf-8'));H=json.load(open(o+'/photos.json'))
+ for t in J['items']:
+  h=H.get(t['id'])
+  if not h:continue
+  im=cv2.imread(f"{o}/{h['file']}");a,w=im.shape[:2];z=16/9
+  if w/a>z:n=int(a*z);im=im[:,(w-n)//2:(w-n)//2+n]
+  else:n=int(w/z);y=int((a-n)*.42);im=im[y:y+n]
+  f=f"{d}-{t['id']}.jpg";cv2.imwrite(f'{G}/{f}',cv2.resize(im,(800,450),interpolation=cv2.INTER_AREA),[1,76]);t['img']=dict(f=f,cap=h.get('cap',''),by=h['credit'])
+ json.dump(J,open(N,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+ old=(datetime.date.fromisoformat(d)-datetime.timedelta(30)).isoformat()
+ for f in glob.glob(G+'/*.jpg'):
+  if os.path.basename(f)[:10]<old:os.remove(f)
+ print(len([t for t in J['items'] if 'img' in t]),'/',len(J['items']),sum(os.path.getsize(f) for f in glob.glob(f'{G}/{d}-*'))//1024,'KB')
 if __name__=='__main__':
- mode,o=sys.argv[1:3];os.makedirs(o,exist_ok=True);A=dict(z.split('=',1) for z in sys.argv[3:]);C=f'{o}/cand.json';D=json.load(open(C)) if os.path.exists(C) else {}
+ mode,o=sys.argv[1:3];os.makedirs(o,exist_ok=True)
+ if mode=='app':toapp(o,sys.argv[3]);sys.exit()
+ A=dict(z.split('=',1) for z in sys.argv[3:]);C=f'{o}/cand.json';D=json.load(open(C)) if os.path.exists(C) else {}
  if mode=='search':
   rows=[]
   for k,q in A.items():
@@ -51,5 +69,5 @@ if __name__=='__main__':
  else:
   R=json.load(open(f'{o}/photos.json')) if os.path.exists(f'{o}/photos.json') else {}
   for k,j in A.items():
-   j,_,cap=j.partition(':');cap,_,note=cap.partition('|');c=D[k][int(j)];im=cv2.imread(f'{o}/{k}-c{j}.jpg');cv2.imwrite(f'{o}/{k}.jpg',im,[1,90]);by=c['by'] or c['src'];R[k]=dict(file=k+'.jpg',cap=cap,note=note,credit=f"{by}, {c['lic']}",page=c['page'])
+   j,_,cap=j.partition(':');cap,_,note=cap.partition('|');z,_,j=j.rpartition('.');z=z or k;c=D[z][int(j)];im=cv2.imread(f'{o}/{z}-c{j}.jpg');cv2.imwrite(f'{o}/{k}.jpg',im,[1,90]);by=c['by'] or c['src'];R[k]=dict(file=k+'.jpg',cap=cap,note=note,credit=f"{by}, {c['lic']}",page=c['page'])
   json.dump(R,open(f'{o}/photos.json','w'),ensure_ascii=False,indent=1);print(json.dumps(R,ensure_ascii=False))

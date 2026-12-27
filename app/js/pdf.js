@@ -10,6 +10,7 @@ async function buildPDF(doc,name,K){
   // કેનવાસનું JPEG: બ્રાઉઝર જવાબ ન આપે તો બીજી રીતે
   const jpg=async(c,q)=>{const b=await soft(new Promise(r=>c.toBlob(r,'image/jpeg',q)),9000,null);if(b&&b.size>2000)try{return new Uint8Array(await b.arrayBuffer())}catch(e){}const u=c.toDataURL('image/jpeg',q),t=u.startsWith('data:image/jpeg')?atob(u.split(',')[1]):'';if(t.length<2000)throw Error('canvas');return Uint8Array.from(t,z=>z.charCodeAt(0))};
   const lg=new Image();lg.src='img/logo.png';await soft(lg.decode(),5000);const LR=(lg.naturalWidth/lg.naturalHeight)||2,logo=(X,Y,h)=>{if(lg.naturalWidth)x.drawImage(lg,X,Y,h*LR,h)};
+  const PI2={};if(doc.type==='news')await Promise.all(doc.items.filter(t=>t.img).map(async t=>{const i=new Image();i.src='img/news/'+t.img.f;if(await soft(i.decode().then(()=>1),8000,0)===1&&i.naturalWidth)PI2[t.img.f]=i}));
   const pages=[],links=[],PW=Math.round(W*K),PH=Math.round(H*K);let c,x,y,head='',lk;
   const start=()=>{c=document.createElement('canvas');c.width=Math.round(W*K);c.height=Math.round(H*K);x=c.getContext('2d');if(!x)throw Error('canvas');x.scale(K,K);x.fillStyle='#fffffd';x.fillRect(0,0,W,H);lk=[];
     x.globalAlpha=.09;const h=900/LR;logo(W/2-450,H/2-h/2-20,h);x.globalAlpha=1;
@@ -85,14 +86,14 @@ async function buildPDF(doc,name,K){
     for(const[i,t]of doc.items.entries()){const L=lay(words(t.title,t.top),24,w2-28),h=L.length*34+14;if(y+h>BOT){await np();hd()}x.fillStyle=i%2?'#e8f5fd':'#fffffd';x.fillRect(M,y,CW,h);put(L,M+w1+14,y+5,24,w2-28,34);x.font=f(24,1);x.fillStyle=C.n;x.textAlign='center';x.fillText(i+1,M+w1/2,y+h/2+8);x.textAlign='left';x.fillStyle=C.p;x.fillText(t.area,M+w1+w2+14,y+h/2+8);x.strokeStyle=C.l;x.lineWidth=1.5;x.strokeRect(M,y,CW,h);x.beginPath();for(const q of[w1,w1+w2]){x.moveTo(M+q,y);x.lineTo(M+q,y+h)}x.stroke();y+=h}
     y+=50;
     for(const[i,t]of doc.items.entries()){
-      const tag=t.tag,tw=tapeW(tag),TL=wrapT(t.title,36,CW-86-tw-24),th=Math.max(64,TL.length*48+10),P=bl(t.points,CW-52),ph=bh(P)+34,half=(CW-44)/2,cols=[['વધુ માહિતી',t.info],['સંબંધિત GK',t.gk]].filter(k=>k[1]?.length),cw=cols.length>1?half:CW,CL=cols.map(k=>bl(k[1],cw)),ch=cols.length?Math.max(...CL.map(bh))+66:0;
+      const tag=t.tag,tw=tapeW(tag),TL=wrapT(t.title,36,CW-86-tw-24),th=Math.max(64,TL.length*48+10),im=t.img&&PI2[t.img.f],IW=im?372:0,P=bl(t.points,CW-52-IW),ph=Math.max(bh(P)+34,im?222:0),half=(CW-44)/2,cols=[['વધુ માહિતી',t.info],['સંબંધિત GK',t.gk]].filter(k=>k[1]?.length),cw=cols.length>1?half:CW,CL=cols.map(k=>bl(k[1],cw)),ch=cols.length?Math.max(...CL.map(bh))+66:0;
       const O=(t.line||[]).map(l=>{const m=l.lastIndexOf('?');return qa(l.slice(0,m+1),l.slice(m+1).trim(),CW-100)}),oh=O.length?O.reduce((a,o)=>a+qh(o)+8,0)+74:0;
       const all=th+74+ph+ch+oh;if(y>TOP+10&&y+all>BOT){note();strip();await np()};
       const y0=y;x.beginPath();x.arc(M+33,y+32,33,0,7);x.fillStyle=C.g;x.fill();x.fillStyle='#fff';x.font=ft(28);x.textAlign='center';x.fillText(p2(i+1),M+33,y+42);x.textAlign='left';
       TL.forEach((l,k)=>{x.font=ft(36);x.fillStyle=C.g;x.fillText(l,M+86,y+42+k*48);if(k===TL.length-1)wavy(M+86,y+56+k*48,x.measureText(l).width)});tape(tag,R-tw/2,y0+30);y+=th+8;
       x.font=f(22,1);const aw=x.measureText(t.area).width+26;box(M,y,aw,34,'#f8bbd0',0,8);x.fillStyle='#880e4f';x.fillText(t.area,M+13,y+24);if(t.top){const k='અતિ મહત્વનું',kw=x.measureText(k).width+26;box(M+aw+12,y,kw,34,'#fff176',0,8);x.fillStyle=C.n;x.fillText(k,M+aw+25,y+24)}
       y+=46;
-      box(M,y,CW,ph,'#e9f2fd','#64a5ee',18);bd(P,M+26,y+18,CW-52,'#1e88e5');y+=ph+20;
+      box(M,y,CW,ph,'#e9f2fd','#64a5ee',18);bd(P,M+26,y+18,CW-52-IW,'#1e88e5');if(im){const iw=360,ih=202.5,X=R-iw-10,Y=y+(ph-ih)/2;x.save();x.beginPath();x.roundRect?x.roundRect(X,Y,iw,ih,14):x.rect(X,Y,iw,ih);x.clip();x.drawImage(im,X,Y,iw,ih);const g=x.createLinearGradient(0,Y+ih-62,0,Y+ih);g.addColorStop(0,'#0000');g.addColorStop(1,'#000c');x.fillStyle=g;x.fillRect(X,Y+ih-62,iw,62);x.restore();fit(t.img.cap,X+12,Y+ih-24,19,iw-24,1,'#fff');fit('ફોટો: '+t.img.by,X+12,Y+ih-8,11,iw-24,0,'#ffffffd0','left',9)}y+=ph+20;
       if(ch){await room(ch);const y1=y;cols.forEach((k,j)=>{const X=M+j*(half+44);bd(CL[j],X,sub(k[0],X,y1)+4,cw)});y+=ch}
       if(oh){await room(oh);yellow(y,oh);x.font=ft(27);x.fillStyle=C.o;x.fillText('[પરીક્ષા માટે યાદ રાખો]',M+40,y+41);x.fillRect(M+40,y+50,x.measureText('[પરીક્ષા માટે યાદ રાખો]').width,1.8);let q=y+60;for(const o of O){arrow(M+40,q+17);q=qd(o,M+70,q,CW-100)+8}y+=oh}
       y+=50}
