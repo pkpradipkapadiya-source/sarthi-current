@@ -27,7 +27,7 @@ def sound(m,f):
   t+=b;i+=1
  for k in range(m['n']):
   s=m['CV']+k*m['QD']
-  for j in range(3):note(s+1.6+j,1320,.10,.12,30)
+  for j in range(m['SEC']):note(s+m['TH']-m['SEC']+j,1320,.09,.12,30)
   a=s+m['TH']+.05;note(a,880,.17,.9,4);note(a+.09,1108.7,.16,.9,4);note(a+.18,1318.5,.18,1.3,3)
  y=y[:n];e=int(.8*r);y[-e:]*=np.linspace(1,0,e);y=np.tanh(y*1.5);y*=.7/abs(y).max()
  with wave.open(f,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(r);w.writeframes((y*32767).astype('<i2').tobytes())
@@ -38,7 +38,7 @@ if __name__=='__main__':
    q=page(p);m=json.loads(q.title()[3:]);print(json.dumps(m,ensure_ascii=False))
    if m['bad']:sys.exit(f"ERROR text does not fit in question {m['bad']}")
    if 'stills' in sys.argv:
-    L=[0]+[m['CV']+k*m['QD']+x for k in range(m['n']) for x in (2.2,6.5)]+[m['dur']-.1]
+    L=[0]+[m['CV']+k*m['QD']+x for k in range(m['n']) for x in (3.2,8.9)]+[m['dur']-.1]
     for i,t in enumerate(L):q.evaluate(f'seek({t})');q.screenshot(path=f'{o}/{d}-still{i:02d}.jpg',type='jpeg',quality=90)
     sys.exit()
   N=round(m['dur']*FPS);W=2;c=[N*i//W for i in range(W+1)];P=[Process(target=seg,args=(i,c[i],c[i+1])) for i in range(W)];[x.start() for x in P];[x.join() for x in P]
@@ -48,5 +48,5 @@ if __name__=='__main__':
  subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',B+'.txt','-i',B+'.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-shortest','-movflags','+faststart',B+'-tmp.mp4'],check=True);os.replace(B+'-tmp.mp4',B+'-reel.mp4')
  for x in [f'{B}-seg{i}.mp4' for i in range(W)]+[B+'.wav',B+'.txt']:os.remove(x)
  M='જાન્યુઆરી ફેબ્રુઆરી માર્ચ એપ્રિલ મે જૂન જુલાઈ ઑગસ્ટ સપ્ટેમ્બર ઑક્ટોબર નવેમ્બર ડિસેમ્બર'.split();Y,mo,k=d.split('-')
- open(B+'-reel-caption.txt','w').write(f"{int(k)} {M[int(mo)-1]} {Y}: કરંટ અફેર્સના {m['n']} સવાલ\n\nજવાબ આવે તે પહેલાં વિચારો અને તમારો સ્કોર કોમેન્ટમાં લખો.\n\nપરીક્ષાની તૈયારી કરતા તમારા મિત્રો સુધી આ રીલ પહોંચાડો.\n\nટેસ્ટ, PDF મટીરિયલ અને રોજનું કરંટ અફેર્સ: Play Store માં Sarthi Digital Classroom એપ.\nવધુ માહિતી: 7202906858\n\n#CurrentAffairsGujarati #GSSSB #GPSC #GujaratPolice #SarthiDigitalClassroom")
+ open(B+'-reel-caption.txt','w').write(f"{int(k)} {M[int(mo)-1]} {Y}: કરંટ અફેર્સના {m['n']} MCQ\n\nA, B, C કે D? જવાબ ખૂલે તે પહેલાં વિચારો અને તમારો સ્કોર કોમેન્ટમાં લખો.\n\nપરીક્ષાની તૈયારી કરતા તમારા મિત્રો સુધી આ રીલ પહોંચાડો.\n\nટેસ્ટ, PDF મટીરિયલ અને રોજનું કરંટ અફેર્સ: Play Store માં Sarthi Digital Classroom એપ.\nવધુ માહિતી: 7202906858\n\n#CurrentAffairsGujarati #GSSSB #GPSC #GujaratPolice #SarthiDigitalClassroom")
  print('done',os.path.getsize(B+'-reel.mp4'))
