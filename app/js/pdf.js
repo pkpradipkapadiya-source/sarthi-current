@@ -73,6 +73,17 @@ async function makePDF(doc,name){
     obj(a,[`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${a+2} 0 R>>>>/Contents ${a+1} 0 R/Annots[${links[i].map(l=>`<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect[${px(l[0])} ${(842-l[1]*842/H-l[3]*842/H).toFixed(1)} ${px(l[0]+l[2])} ${(842-l[1]*842/H).toFixed(1)}]/A<</S/URI/URI(${encodeURI(decodeURI(l[4])).replace(/[()\\]/g,'\\$&')})>>>>`).join('')}]>>`]);obj(a+1,[`<</Length ${s.length}>>stream\n${s}\nendstream`]);obj(a+2,[`<</Type/XObject/Subtype/Image/Width ${PW}/Height ${PH}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`,j,'\nendstream'])}
   const sx=len,N=3+n*3;add(`xref\n0 ${N}\n0000000000 65535 f \n`);for(let i=1;i<N;i++)add(String(off[i]).padStart(10,'0')+' 00000 n \n');add(`trailer<</Size ${N}/Root 1 0 R>>\nstartxref\n${sx}\n%%EOF`);
   const blob=new Blob(parts,{type:'application/pdf'});
-  if(self.AndroidApp){const u=new Uint8Array(await blob.arrayBuffer());let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));AndroidApp.savePdf(btoa(t),name);return blob}
-  if(self.claude?.use){const d=await claude.use('downloads');if(!d){toast('આ જગ્યાએ ડાઉનલોડ ઉપલબ્ધ નથી');return blob}try{await d.save({filename:name,data:blob})}catch(e){toast('PDF સાચવી નથી')}return blob}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);return blob}
+  viewPDF(blob,name.replace(/ /g,'-'),pages);return blob}
+// ફોનમાં સાચવો
+async function savePDF(blob,name){
+  if(self.AndroidApp){const u=new Uint8Array(await blob.arrayBuffer());let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));AndroidApp.savePdf(btoa(t),name);return}
+  if(self.claude?.use){const d=await claude.use('downloads');if(!d){toast('આ જગ્યાએ ડાઉનલોડ ઉપલબ્ધ નથી');return}try{await d.save({filename:name,data:blob})}catch(e){toast('PDF સાચવી નથી')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),12e4);toast('PDF ડાઉનલોડ ફોલ્ડરમાં સચવાય છે')}
+// એપની અંદર જ PDF ખોલો: બીજી કોઈ એપની જરૂર નહીં
+function viewPDF(blob,name,pages){
+  document.querySelector('.pv')?.remove();const U=pages.map(j=>URL.createObjectURL(new Blob([j],{type:'image/jpeg'}))),v=document.createElement('div');v.className='pv';v.setAttribute('role','dialog');v.setAttribute('aria-label','PDF');
+  const f=(()=>{try{const f=new File([blob],name,{type:'application/pdf'});return!self.AndroidApp&&navigator.canShare?.({files:[f]})&&f}catch(e){}})(),wv=/; wv\)/.test(navigator.userAgent)&&!self.AndroidApp;
+  v.innerHTML=`<header><button class="btn o sm" data-p="x">બંધ કરો</button><span>${pages.length} પાનાં</span>${f?'<button class="btn o sm" data-p="s">શેર</button>':''}<button class="btn g sm" data-p="d">ડાઉનલોડ</button></header><div class="pg">${wv?'<p class="pn">અહીંથી ડાઉનલોડ ન થાય તો આ લિંક કોપી કરીને Chrome માં ખોલો. <button class="btn o sm" data-p="c">લિંક કોપી કરો</button></p>':''}${U.map((u,i)=>`<img src="${u}" alt="પાનું ${i+1}">`).join('')}</div>`;
+  document.body.append(v);document.body.style.overflow='hidden';history.pushState({pv:1},'');
+  const close=()=>{removeEventListener('popstate',close);v.remove();document.body.style.overflow='';U.forEach(u=>URL.revokeObjectURL(u))};addEventListener('popstate',close);
+  v.onclick=e=>{const b=e.target.closest('[data-p]')?.dataset.p;if(b)e.stopPropagation();if(b==='x')history.back();if(b==='d')savePDF(blob,name);if(b==='s')navigator.share({files:[f],title:name}).catch(()=>{});if(b==='c'){const l='https://pkpradipkapadiya-source.github.io/sarthi-current/app/index.html#pdf';(navigator.clipboard?.writeText(l)||Promise.reject()).then(()=>toast('લિંક કોપી થઈ')).catch(()=>prompt('આ લિંક કોપી કરો',l))}if(e.target.tagName==='IMG')v.classList.toggle('zm')};v.querySelector('[data-p=x]').focus()}
