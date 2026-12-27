@@ -51,7 +51,7 @@ async function makePDF(doc,name){
       const y0=y;x.beginPath();x.arc(M+33,y+32,33,0,7);x.fillStyle=C.g;x.fill();x.fillStyle='#fff';x.font=ft(28);x.textAlign='center';x.fillText(p2(i+1),M+33,y+42);x.textAlign='left';
       TL.forEach((l,k)=>{x.font=ft(36);x.fillStyle=C.g;x.fillText(l,M+86,y+42+k*48);if(k===TL.length-1)wavy(M+86,y+56+k*48,x.measureText(l).width)});tape(tag,R-tw/2,y0+30);y+=th+8;
       x.font=f(22,1);const aw=x.measureText(t.area).width+26;box(M,y,aw,34,'#f8bbd0',0,8);x.fillStyle='#880e4f';x.fillText(t.area,M+13,y+24);if(t.top){const k='અતિ મહત્વનું',kw=x.measureText(k).width+26;box(M+aw+12,y,kw,34,'#fff176',0,8);x.fillStyle=C.n;x.fillText(k,M+aw+25,y+24)}
-      if(t.src){x.font=f(18);const s='સ્ત્રોત: '+t.src,sw=x.measureText(s).width;x.fillStyle=C.s;x.fillText(s,R-sw,y+24);if(/^https:/.test(t.url))lk.push([R-sw,y,sw,34,t.url])}y+=46;
+      y+=46;
       box(M,y,CW,ph,'#e8f5e9','#66bb6a',18);bd(P,M+26,y+18,CW-52,'#43a047');y+=ph+20;
       if(ch){await room(ch);const y1=y;cols.forEach((k,j)=>{const X=M+j*(half+44);bd(CL[j],X,sub(k[0],X,y1)+4,cw)});y+=ch}
       if(oh){await room(oh);yellow(y,oh);x.font=ft(27);x.fillStyle=C.o;x.fillText('[પરીક્ષા માટે યાદ રાખો]',M+40,y+41);x.fillRect(M+40,y+50,x.measureText('[પરીક્ષા માટે યાદ રાખો]').width,1.8);let q=y+60;for(const o of O){arrow(M+40,q+17);q=qd(o,M+70,q,CW-100)+8}y+=oh}
