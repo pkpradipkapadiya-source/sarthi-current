@@ -16,21 +16,20 @@ def seg(i,a,b):
   if x.wait():sys.exit(1)
   os.replace(f+'.tmp.mp4',f+'.mp4')
 def sound(m,f):
- r=44100;n=int(m['dur']*r);y=np.zeros(n+r*3);T=lambda s:np.arange(int(s*r))/r
+ # motivational સંગીત (tools/insta/cover.py વાળું જ), ઉપર ટિક અને જવાબનો રણકાર
+ sys.path.insert(0,R+'/tools/insta');import cover
+ cover.music(f);r=44100;n=int(m['dur']*r);T=lambda s:np.arange(int(s*r))/r
+ with wave.open(f) as w:x=np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2)/32768
+ y=np.zeros((n+r*3,2));y[:n]=np.tile(x,(n//len(x)+1,1))[:n]*.6
+ for k in range(m['n']):i=int((m['CV']+k*m['QD']+m['TH'])*r);L=int(1.1*r);y[i:i+L]*=(.55+.45*np.linspace(0,1,L))[:,None]
  def note(t,fr,g,s=1.1,k=4.):
-  i=int(t*r);w=T(s);v=g*np.exp(-k*w)*(np.sin(2*np.pi*fr*w)+.35*np.sin(4*np.pi*fr*w)*np.exp(-5*w)+.12*np.sin(8*np.pi*fr*w)*np.exp(-12*w));v[:60]*=np.linspace(0,1,60);y[i:i+len(v)]+=v[:max(0,len(y)-i)]
- C=[[220,277.2,329.6],[185,220,277.2],[146.8,185,220],[164.8,207.7,246.9]];b=.3;t=0;i=0
- while t<m['dur']-.6:
-  c=C[(i//8)%4];note(t,c[[0,2,1,2,0,1,2,1][i%8]]*2,.055+.02*(i%4==0),.9,5)
-  if i%8==0:note(t,c[0]/2,.16,2,1.8)
-  if i%4==2:w=T(.05);z=np.random.default_rng(i).normal(0,.018,len(w))*np.exp(-70*w);j=int(t*r);y[j:j+len(w)]+=z
-  t+=b;i+=1
+  i=int(t*r);w=T(s);v=g*np.exp(-k*w)*(np.sin(2*np.pi*fr*w)+.35*np.sin(4*np.pi*fr*w)*np.exp(-5*w)+.12*np.sin(8*np.pi*fr*w)*np.exp(-12*w));v[:60]*=np.linspace(0,1,60);y[i:i+len(v)]+=v[:max(0,len(y)-i),None]
  for k in range(m['n']):
   s=m['CV']+k*m['QD']
   for j in range(m['SEC']):note(s+m['TH']-m['SEC']+j,1320,.09,.12,30)
   a=s+m['TH']+.05;note(a,880,.17,.9,4);note(a+.09,1108.7,.16,.9,4);note(a+.18,1318.5,.18,1.3,3)
- y=y[:n];e=int(.8*r);y[-e:]*=np.linspace(1,0,e);y=np.tanh(y*1.5);y*=.7/abs(y).max()
- with wave.open(f,'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(r);w.writeframes((y*32767).astype('<i2').tobytes())
+ y=y[:n];e=int(.8*r);y[-e:]*=np.linspace(1,0,e)[:,None];y=np.tanh(y*1.2);y*=.8/abs(y).max()
+ with wave.open(f,'wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(r);w.writeframes((y*32767).astype('<i2').tobytes())
 if __name__=='__main__':
  s=subprocess.Popen([sys.executable,'-m','http.server',str(PORT),'-d',R],stdout=-3,stderr=-3);time.sleep(1)
  try:
