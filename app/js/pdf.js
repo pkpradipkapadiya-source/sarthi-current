@@ -115,8 +115,7 @@ async function buildPDF(doc,name,K){
     obj(a,[`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${a+2} 0 R>>>>/Contents ${a+1} 0 R/Annots[${links[i].map(l=>`<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect[${px(l[0])} ${(842-l[1]*842/H-l[3]*842/H).toFixed(1)} ${px(l[0]+l[2])} ${(842-l[1]*842/H).toFixed(1)}]/A<</S/URI/URI(${encodeURI(decodeURI(l[4])).replace(/[()\\]/g,'\\$&')})>>>>`).join('')}]>>`]);obj(a+1,[`<</Length ${s.length}>>stream\n${s}\nendstream`]);obj(a+2,[`<</Type/XObject/Subtype/Image/Width ${PW}/Height ${PH}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`,j,'\nendstream'])}
   obj(3+n*3,['<</Title(Sarthi Current)/Producer(Sarthi Digital Classroom)>>']);const sx=len,N=4+n*3,id=[...crypto.getRandomValues(new Uint8Array(16))].map(z=>z.toString(16).padStart(2,'0')).join('');add(`xref\n0 ${N}\n0000000000 65535 f \n`);for(let i=1;i<N;i++)add(String(off[i]).padStart(10,'0')+' 00000 n \n');add(`trailer<</Size ${N}/Root 1 0 R/Info ${3+n*3} 0 R/ID[<${id}><${id}>]>>\nstartxref\n${sx}\n%%EOF\n`);
   const blob=new Blob(parts,{type:'application/pdf'});
-  if(pdfTo){pdfTo(blob,name.replace(/ /g,'-'));return blob}
-  viewPDF(blob,name.replace(/ /g,'-'),pages,links.map(L=>L.map(l=>[l[0]/W*100,l[1]/H*100,l[2]/W*100,l[3]/H*100,l[4]])));return blob}
+  const V=[blob,name.replace(/ /g,'-'),pages,links.map(L=>L.map(l=>[l[0]/W*100,l[1]/H*100,l[2]/W*100,l[3]/H*100,l[4]]))];if(pdfTo)pdfTo(V);else viewPDF(...V);return blob}
 // ફોનમાં સાચવો
 const inApp=()=>!self.AndroidApp&&!self.claude?.use&&/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent);
 async function savePDF(blob,name){
@@ -139,8 +138,10 @@ async function givePDF(z){const{blob,name}=z;if(self.AndroidApp?.sharePdf){Andro
   let f=null;try{const x=new File([blob],name,{type:'application/pdf'});f=!self.claude?.use&&!self.AndroidApp&&navigator.canShare?.({files:[x]})&&x}catch(e){}
   if(f)try{await navigator.share({files:[f],title:name});return}catch(e){if(e.name==='AbortError')return;if(e.name==='NotAllowedError'&&!z.again){z.again=1;ask('PDF તૈયાર છે','<p>હવે WhatsApp કે Telegram પસંદ કરીને મોકલો.</p>',[['PDF મોકલો',()=>givePDF(z)],['બંધ કરો']]);return}}
   ask('આ બ્રાઉઝરમાંથી ફાઇલ સીધી મોકલાતી નથી','<p>PDF ડાઉનલોડ કરીને ફાઇલ તરીકે મોકલો, અથવા લિંક મોકલો.</p>',[['PDF ડાઉનલોડ કરો',()=>savePDF(blob,name)],['લિંક મોકલો',()=>sharePDF(blob,name)],['બંધ કરો']])}
-async function sendPDF(b,k,d){const key=k+d+(D.news[d]?.items.length||'');if(pdfLast?.key===key){pdfLast.again=0;return givePDF(pdfLast)}
-  if(pdfOn){toast('PDF બની રહી છે, થોડી રાહ જુઓ');return}let z=null;const o=b.dataset.k;b.dataset.k=k;b.dataset.d=d;pdfTo=(blob,name)=>z={key,blob,name};try{await pdf(b)}finally{pdfTo=null;o==null?delete b.dataset.k:b.dataset.k=o}if(z){pdfLast=z;await givePDF(z)}}
+// PDF બની જાય એટલે પૂછે: શેર, જુઓ કે ડાઉનલોડ
+const readyPDF=z=>$('#toast').classList.remove('on')||ask('PDF તૈયાર છે',`<p>${z.pages.length} પાનાં. હવે શું કરવું છે?</p>`,[['શેર કરો',()=>{z.again=0;givePDF(z)}],['PDF જુઓ',()=>viewPDF(z.blob,z.name,z.pages,z.links)],['ડાઉનલોડ કરો',()=>savePDF(z.blob,z.name)],['બંધ કરો']]);
+async function madePDF(b){const{k,d}=b.dataset,key=d&&[k,d,D.news[d]?.items.length].join();if(key&&pdfLast?.key===key)return readyPDF(pdfLast);
+  if(pdfOn){toast('PDF બની રહી છે, થોડી રાહ જુઓ');return}let z=null;pdfTo=V=>z={key,blob:V[0],name:V[1],pages:V[2],links:V[3]};try{await pdf(b)}finally{pdfTo=null}if(z){pdfLast=z;readyPDF(z)}}
 function viewPDF(blob,name,pages,links=[]){
   document.querySelector('.pv')?.remove();const U=pages.map(j=>URL.createObjectURL(new Blob([j],{type:'image/jpeg'}))),v=document.createElement('div');v.className='pv';v.setAttribute('role','dialog');v.setAttribute('aria-label','PDF');
   const f=(()=>{if(self.claude?.use)return;try{const f=new File([blob],name,{type:'application/pdf'});return!self.AndroidApp&&navigator.canShare?.({files:[f]})&&f}catch(e){}})(),wv=/; wv\)/.test(navigator.userAgent)&&!self.AndroidApp;
