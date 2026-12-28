@@ -115,6 +115,7 @@ async function buildPDF(doc,name,K){
     obj(a,[`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${a+2} 0 R>>>>/Contents ${a+1} 0 R/Annots[${links[i].map(l=>`<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect[${px(l[0])} ${(842-l[1]*842/H-l[3]*842/H).toFixed(1)} ${px(l[0]+l[2])} ${(842-l[1]*842/H).toFixed(1)}]/A<</S/URI/URI(${encodeURI(decodeURI(l[4])).replace(/[()\\]/g,'\\$&')})>>>>`).join('')}]>>`]);obj(a+1,[`<</Length ${s.length}>>stream\n${s}\nendstream`]);obj(a+2,[`<</Type/XObject/Subtype/Image/Width ${PW}/Height ${PH}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`,j,'\nendstream'])}
   const sx=len,N=3+n*3;add(`xref\n0 ${N}\n0000000000 65535 f \n`);for(let i=1;i<N;i++)add(String(off[i]).padStart(10,'0')+' 00000 n \n');add(`trailer<</Size ${N}/Root 1 0 R>>\nstartxref\n${sx}\n%%EOF`);
   const blob=new Blob(parts,{type:'application/pdf'});
+  if(pdfTo){pdfTo(blob,name.replace(/ /g,'-'));return blob}
   viewPDF(blob,name.replace(/ /g,'-'),pages,links.map(L=>L.map(l=>[l[0]/W*100,l[1]/H*100,l[2]/W*100,l[3]/H*100,l[4]])));return blob}
 // ફોનમાં સાચવો
 async function savePDF(blob,name){
@@ -130,6 +131,14 @@ async function sharePDF(blob,name,f){
   const m=name.match(/^Sarthi-(Current|One-Liner|MCQ)-(\d{4}-\d\d-\d\d)/),k=m&&{Current:'full','One-Liner':'line',MCQ:'mcq'}[m[1]];
   if(!m){ask('આ બ્રાઉઝરમાંથી ફાઇલ સીધી શેર થતી નથી','<p>PDF ડાઉનલોડ કરો અને WhatsApp માં ફાઇલ તરીકે મોકલો.</p>',[['ડાઉનલોડ',()=>savePDF(blob,name)],['બંધ કરો']]);return}
   share(`${gd(m[2])}: ${k==='full'?'કરંટ અફેર્સ':k==='line'?'વન લાઇનર':'MCQ'} PDF\nલિંક ખોલો એટલે PDF તૈયાર મળશે.\n${SIGN}`,`pdf-${m[2]}-${k}`)}
+// PDF ફાઇલ સીધી WhatsApp, Telegram વગેરેમાં મોકલો, વચ્ચે PDF ખોલ્યા વગર
+let pdfTo=null,pdfLast=null;
+async function givePDF(z){const{blob,name}=z;if(self.AndroidApp?.sharePdf){AndroidApp.sharePdf(await b64(blob),name);return}
+  let f=null;try{const x=new File([blob],name,{type:'application/pdf'});f=!self.claude?.use&&!self.AndroidApp&&navigator.canShare?.({files:[x]})&&x}catch(e){}
+  if(f)try{await navigator.share({files:[f],title:name});return}catch(e){if(e.name==='AbortError')return;if(e.name==='NotAllowedError'&&!z.again){z.again=1;ask('PDF તૈયાર છે','<p>હવે WhatsApp કે Telegram પસંદ કરીને મોકલો.</p>',[['PDF મોકલો',()=>givePDF(z)],['બંધ કરો']]);return}}
+  ask('આ બ્રાઉઝરમાંથી ફાઇલ સીધી મોકલાતી નથી','<p>PDF ડાઉનલોડ કરીને ફાઇલ તરીકે મોકલો, અથવા લિંક મોકલો.</p>',[['PDF ડાઉનલોડ કરો',()=>savePDF(blob,name)],['લિંક મોકલો',()=>sharePDF(blob,name)],['બંધ કરો']])}
+async function sendPDF(b,k,d){const key=k+d+(D.news[d]?.items.length||'');if(pdfLast?.key===key){pdfLast.again=0;return givePDF(pdfLast)}
+  if(pdfOn){toast('PDF બની રહી છે, થોડી રાહ જુઓ');return}let z=null;const o=b.dataset.k;b.dataset.k=k;b.dataset.d=d;pdfTo=(blob,name)=>z={key,blob,name};try{await pdf(b)}finally{pdfTo=null;o==null?delete b.dataset.k:b.dataset.k=o}if(z){pdfLast=z;await givePDF(z)}}
 function viewPDF(blob,name,pages,links=[]){
   document.querySelector('.pv')?.remove();const U=pages.map(j=>URL.createObjectURL(new Blob([j],{type:'image/jpeg'}))),v=document.createElement('div');v.className='pv';v.setAttribute('role','dialog');v.setAttribute('aria-label','PDF');
   const f=(()=>{if(self.claude?.use)return;try{const f=new File([blob],name,{type:'application/pdf'});return!self.AndroidApp&&navigator.canShare?.({files:[f]})&&f}catch(e){}})(),wv=/; wv\)/.test(navigator.userAgent)&&!self.AndroidApp;
