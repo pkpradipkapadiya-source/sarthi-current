@@ -152,3 +152,7 @@ dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);max-wid
 .shc{margin-top:26px;border-radius:24px;padding:20px 22px 22px;color:#fff;background:linear-gradient(130deg,#0a2458,#1976d2);box-shadow:var(--sh)}.shc h2{margin:0 0 4px;color:#fbc02d}.shc p{margin:0}.shc .row{margin-top:14px;flex-wrap:wrap}
 .hit{outline:3px solid #fbc02d;outline-offset:3px}.vr2{position:relative}.vr2>.btn{position:absolute;right:0;bottom:8px}
 @media(max-width:480px){.pv header{padding-left:8px;padding-right:8px;gap:6px}.pv header .btn{padding:0 11px}.pv header span{font-size:14px}}
+
+/* સિલેબસ, અપડેટ */
+.sy{border:1.5px solid var(--line);border-radius:18px;padding:0 16px;margin-bottom:12px}.sy[open]{padding-bottom:16px}.sy summary{cursor:pointer;list-style:none;padding:14px 0;display:grid;gap:8px}.sy summary::-webkit-details-marker{display:none}.sy summary>span:first-child{display:flex;justify-content:space-between;gap:10px}.sy small{font-size:.9em;color:var(--dim)}.sl{display:flex;flex-wrap:wrap;gap:8px}.sl .chip[aria-pressed=true]::before{content:"✓ "}
+.sylh{color:var(--ink);text-decoration:none;margin-top:22px}.upd{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:14px 0;padding:14px 16px;border-radius:18px;background:#0a2458;color:#fff}.upd p{margin:2px 0 0;font-size:.92em}

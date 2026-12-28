@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^https:\/\//.test(u)?esc(u):'#home';
 const KEY='sarthi-current-v1';
-const blank=()=>({act:{},tests:[],right:{},wrong:{},saved:[],cards:{},plan:{subs:[],week:{},done:{}},exam:{name:'',date:''},set:{fest:'on',theme:'auto',fs:16,timer:true,neg:true},stars:{},qual:'',focus:{},yatra:{at:0,log:{}},seen:{},run:null});
+const blank=()=>({act:{},tests:[],right:{},wrong:{},saved:[],cards:{},plan:{subs:[],week:{},done:{}},exam:{name:'',date:''},set:{fest:'on',theme:'auto',fs:16,timer:true,neg:true},stars:{},qual:'',focus:{},yatra:{at:0,log:{}},seen:{},syl:{},run:null});
 let S=blank();
 const merge=o=>{const b=blank();for(const k in b)if(o&&o[k]!=null&&typeof o[k]===typeof b[k]||k==='run'&&o?.run)b[k]=(k==='set'||k==='plan'||k==='exam'||k==='yatra')?{...b[k],...o[k]}:o[k];return b};
 try{S=merge(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
