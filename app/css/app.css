@@ -146,3 +146,9 @@ dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);max-wid
 
 /* સમાચારના ફોટા */
 .ph *{letter-spacing:0}.ph{position:relative;margin:12px 0 14px;border-radius:16px;overflow:hidden;background:var(--tint);aspect-ratio:16/9}.ph img{display:block;width:100%;height:100%;object-fit:cover}.ph figcaption{position:absolute;inset:auto 0 0;padding:34px 14px 9px;background:linear-gradient(transparent,#000000c9);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:0 12px;line-height:1.35}.ph b{font-size:.95em;font-weight:600}.ph small{font-size:11px;opacity:.9}.ph.st{margin:0;width:100%;max-height:34vh}@media(min-width:900px){.wrap>article.li .ph{max-width:620px}}
+
+/* શેર */
+.si{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;flex:none}
+.shc{margin-top:26px;border-radius:24px;padding:20px 22px 22px;color:#fff;background:linear-gradient(130deg,#0a2458,#1976d2);box-shadow:var(--sh)}.shc h2{margin:0 0 4px;color:#fbc02d}.shc p{margin:0}.shc .row{margin-top:14px;flex-wrap:wrap}
+.hit{outline:3px solid #fbc02d;outline-offset:3px}.vr2{position:relative}.vr2>.btn{position:absolute;right:0;bottom:8px}
+@media(max-width:480px){.pv header{padding-left:8px;padding-right:8px;gap:6px}.pv header .btn{padding:0 11px}.pv header span{font-size:14px}}

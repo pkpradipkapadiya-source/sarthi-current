@@ -49,3 +49,5 @@ footer{background:#0b2035;color:#fff;padding:36px 0}footer a{color:#fff}footer .
 .trv{top:54%}.v-birds{top:47%}.v-kitefly,.v-balloon{top:50%}.v-rath,.v-cart{top:auto;bottom:46px}
 @media(min-width:760px){.trv{left:52%;top:16%;animation-name:pass2}.v-rath,.v-cart{top:auto}}@keyframes pass2{0%{transform:translateX(0);opacity:0}8%{opacity:.9}55%,to{transform:translateX(52vw);opacity:.9}}
 .trv{z-index:1!important}@media(max-width:759px){.trv:not(.v-rath):not(.v-cart){top:64%}}
+
+#sd{border:0;border-radius:22px;padding:24px;max-width:min(420px,90vw)}#sd::backdrop{background:#0008}#sd .btns{margin-top:16px}

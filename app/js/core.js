@@ -58,3 +58,12 @@ function reasonQ(){const G='રીઝનિંગ',f=[
 ()=>{const D4=['ઉત્તર','પૂર્વ','દક્ષિણ','પશ્ચિમ'];let k=rnd(4);const s=D4[k],m=[1,2,3].map(()=>{const r=rnd(2);k=(k+(r?1:3))%4;return r?'જમણે':'ડાબે'});return{id:'gd'+s+m,sub:G,q:`એક વ્યક્તિનું મોં ${s} તરફ છે. તે ${m.join(', પછી ')} વળે, તો હવે મોં કઈ દિશામાં છે?`,o:D4,a:k,e:`${s} થી ગણતાં અંતે ${D4[k]} દિશા આવે.`}},
 ()=>{const a=R(6,14),b=R(3,5);return num(`પિતાની ઉંમર પુત્રની ઉંમર કરતાં ${b} ગણી છે. પુત્ર ${a} વર્ષનો હોય તો બંનેની ઉંમરનો સરવાળો કેટલો?`,a*(b+1),`${a} + ${a*b} = ${a*(b+1)} વર્ષ`,G,a/2%1?2:a/2,' વર્ષ')},
 ()=>{const h=R(1,11),m=pick([0,30]);let g=Math.abs(30*h-5.5*m);if(g>180)g=360-g;if(!g)return reasonQ();return num(`ઘડિયાળમાં ${h}:${p2(m)} વાગે ત્યારે બે કાંટા વચ્ચે કેટલા અંશનો ખૂણો બને?`,g,`|30 × ${h} − 5.5 × ${m}| પરથી ${g}°`,G,15,'°')}];return pick(f)()}
+// શેર: એપમાં ફોનનું શેર મેનુ, વેબસાઇટમાં બ્રાઉઝરનું, બંને ન હોય તો WhatsApp, Telegram અને લિંક કૉપી
+const APPURL='https://pkpradipkapadiya-source.github.io/sarthi-current/app/index.html',SIGN='સારથિ કરંટ, Sarthi Digital Classroom';
+const SI='<svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5 2.8 9.6l7.3 3.3 3.4 7.5zM10.1 12.9 21.500 2.500"/></svg>';
+const shb=(k,t='શેર કરો',c='btn o sm')=>`<button class="${c}" data-a="sh" data-k="${esc(k)}">${SI}${t}</button>`;
+const goOut=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
+function shareAsk(text,link){ask('મિત્રોને શેર કરો','<p>ક્યાં મોકલવું છે?</p>',[['WhatsApp',()=>goOut('https://wa.me/?text='+encodeURIComponent(text+'\n'+link))],['Telegram',()=>goOut(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`)],['લિંક કૉપી કરો',()=>copy(link)],['બંધ કરો']])}
+async function share(text,hash='',link=APPURL+(hash?'#'+hash:'')){if(self.AndroidApp?.shareText){AndroidApp.shareText(text+'\n'+link);return}
+  if(navigator.share&&!self.claude?.use)try{await navigator.share({text:text+'\n'+link});return}catch(e){if(e.name==='AbortError')return}
+  shareAsk(text,link)}
