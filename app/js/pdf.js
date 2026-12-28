@@ -125,27 +125,20 @@ async function savePDF(blob,name){
   const a=document.createElement('a');a.href=URL.createObjectURL(new File([blob],name,{type:'application/pdf'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),18e5);toast('PDF ડાઉનલોડ ફોલ્ડરમાં સચવાય છે')}
 // એપની અંદર જ PDF ખોલો: બીજી કોઈ એપની જરૂર નહીં
 const b64=async blob=>{const u=new Uint8Array(await blob.arrayBuffer());let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(t)};
-async function sharePDF(blob,name,f){
-  if(self.AndroidApp?.sharePdf){AndroidApp.sharePdf(await b64(blob),name);return}
-  if(f)try{await navigator.share({files:[f],title:name});return}catch(e){if(e.name==='AbortError')return}
-  // ફાઇલ સીધી ન જાય ત્યાં એ જ PDF ખોલતી લિંક
-  const m=name.match(/^Sarthi-(Current|One-Liner|MCQ)-(\d{4}-\d\d-\d\d)/),k=m&&{Current:'full','One-Liner':'line',MCQ:'mcq'}[m[1]];
-  if(!m){ask('આ બ્રાઉઝરમાંથી ફાઇલ સીધી શેર થતી નથી','<p>PDF ડાઉનલોડ કરો અને WhatsApp માં ફાઇલ તરીકે મોકલો.</p>',[['ડાઉનલોડ',()=>savePDF(blob,name)],['બંધ કરો']]);return}
-  share(`${gd(m[2])}: ${k==='full'?'કરંટ અફેર્સ':k==='line'?'વન લાઇનર':'MCQ'} PDF\nલિંક ખોલો એટલે PDF તૈયાર મળશે.\n${SIGN}`,`pdf-${m[2]}-${k}`)}
 // PDF ફાઇલ સીધી WhatsApp, Telegram વગેરેમાં મોકલો, વચ્ચે PDF ખોલ્યા વગર
 let pdfTo=null,pdfLast=null;
 async function givePDF(z){const{blob,name}=z;if(self.AndroidApp?.sharePdf){AndroidApp.sharePdf(await b64(blob),name);return}
-  let f=null;try{const x=new File([blob],name,{type:'application/pdf'});f=!self.claude?.use&&!self.AndroidApp&&navigator.canShare?.({files:[x]})&&x}catch(e){}
-  if(f)try{await navigator.share({files:[f],title:name});return}catch(e){if(e.name==='AbortError')return;if(e.name==='NotAllowedError'&&!z.again){z.again=1;ask('PDF તૈયાર છે','<p>હવે WhatsApp કે Telegram પસંદ કરીને મોકલો.</p>',[['PDF મોકલો',()=>givePDF(z)],['બંધ કરો']]);return}}
-  ask('આ બ્રાઉઝરમાંથી ફાઇલ સીધી મોકલાતી નથી','<p>PDF ડાઉનલોડ કરીને ફાઇલ તરીકે મોકલો, અથવા લિંક મોકલો.</p>',[['PDF ડાઉનલોડ કરો',()=>savePDF(blob,name)],['લિંક મોકલો',()=>sharePDF(blob,name)],['બંધ કરો']])}
+  let f=null,er='';try{const x=new File([blob],name,{type:'application/pdf'});f=!self.claude?.use&&!self.AndroidApp&&navigator.canShare?.({files:[x]})&&x}catch(e){}
+  if(f)try{await navigator.share({files:[f],title:name});return}catch(e){if(e.name==='AbortError')return;if(e.name==='NotAllowedError'&&!z.again){z.again=1;ask('PDF તૈયાર છે','<p>હવે WhatsApp કે Telegram પસંદ કરીને મોકલો.</p>',[['PDF મોકલો',()=>givePDF(z)],['બંધ કરો']]);return}er=e.name}
+  ask('આ બ્રાઉઝરમાંથી ફાઇલ સીધી મોકલાતી નથી',`<p>PDF ડાઉનલોડ કરો. પછી WhatsApp માં ફાઇલ જોડવાની નિશાની દબાવી, Document માંથી આ PDF પસંદ કરો.</p>${er?`<p class="dim sm">${esc(er)}</p>`:''}`,[['PDF ડાઉનલોડ કરો',()=>savePDF(blob,name)],['બંધ કરો']])}
 // PDF બની જાય એટલે પૂછે: શેર, જુઓ કે ડાઉનલોડ
-const readyPDF=z=>$('#toast').classList.remove('on')||ask('PDF તૈયાર છે',`<p>${z.pages.length} પાનાં. હવે શું કરવું છે?</p>`,[['શેર કરો',()=>{z.again=0;givePDF(z)}],['PDF જુઓ',()=>viewPDF(z.blob,z.name,z.pages,z.links)],['ડાઉનલોડ કરો',()=>savePDF(z.blob,z.name)],['બંધ કરો']]);
-async function madePDF(b){const{k,d}=b.dataset,key=d&&[k,d,D.news[d]?.items.length].join();if(key&&pdfLast?.key===key)return readyPDF(pdfLast);
-  if(pdfOn){toast('PDF બની રહી છે, થોડી રાહ જુઓ');return}let z=null;pdfTo=V=>z={key,blob:V[0],name:V[1],pages:V[2],links:V[3]};try{await pdf(b)}finally{pdfTo=null}if(z){pdfLast=z;readyPDF(z)}}
+const readyPDF=z=>$('#toast').classList.remove('on')||ask('PDF તૈયાર છે',`<p>${z.pages.length} પાનાં. હવે શું કરવું છે?</p>`,[['શેર કરો',()=>{z.again=0;givePDF(z)}],['PDF જુઓ',()=>viewPDF(z.blob,z.name,z.pages,z.links)],['ડાઉનલોડ કરો',()=>savePDF(z.blob,z.name)],...(z.one?[['ફક્ત લખાણ મોકલો',()=>SHR.n(...z.one)]]:[]),['બંધ કરો']]);
+async function madePDF(b){const{k,d,x}=b.dataset,key=d&&[k,d,x,D.news[d]?.items.length].join();if(key&&pdfLast?.key===key)return readyPDF(pdfLast);
+  if(pdfOn){toast('PDF બની રહી છે, થોડી રાહ જુઓ');return}let z=null;pdfTo=V=>z={key,blob:V[0],name:V[1],pages:V[2],links:V[3]};try{await pdf(b)}finally{pdfTo=null}if(z){if(k==='one')z.one=[d,x];pdfLast=z;readyPDF(z)}}
 function viewPDF(blob,name,pages,links=[]){
   document.querySelector('.pv')?.remove();const U=pages.map(j=>URL.createObjectURL(new Blob([j],{type:'image/jpeg'}))),v=document.createElement('div');v.className='pv';v.setAttribute('role','dialog');v.setAttribute('aria-label','PDF');
-  const f=(()=>{if(self.claude?.use)return;try{const f=new File([blob],name,{type:'application/pdf'});return!self.AndroidApp&&navigator.canShare?.({files:[f]})&&f}catch(e){}})(),wv=/; wv\)/.test(navigator.userAgent)&&!self.AndroidApp;
+  const wv=/; wv\)/.test(navigator.userAgent)&&!self.AndroidApp;
   v.innerHTML=`<header><button class="btn o sm" data-p="x">બંધ કરો</button><span>${pages.length} પાનાં</span><button class="btn o sm" data-p="d">ડાઉનલોડ</button><button class="btn g sm" data-p="s">${SI}શેર કરો</button></header><div class="pg">${wv?'<p class="pn">અહીંથી ડાઉનલોડ ન થાય તો આ લિંક કોપી કરીને Chrome માં ખોલો. <button class="btn o sm" data-p="c">લિંક કોપી કરો</button></p>':''}${U.map((u,i)=>`<div class="pp"><img src="${u}" alt="પાનું ${i+1}">${(links[i]||[]).map(l=>`<a target="_blank" rel="noopener" href="${esc(l[4])}" aria-label="${/^https:\/\/wa\.me/.test(l[4])?'WhatsApp પર પૂછો':'લિંક ખોલો'}" style="left:${l[0].toFixed(2)}%;top:${l[1].toFixed(2)}%;width:${l[2].toFixed(2)}%;height:${l[3].toFixed(2)}%"></a>`).join('')}</div>`).join('')}</div>`;
   document.body.append(v);document.body.style.overflow='hidden';history.pushState({pv:1},'');
   const close=()=>{removeEventListener('popstate',close);v.remove();document.body.style.overflow='';U.forEach(u=>URL.revokeObjectURL(u))};addEventListener('popstate',close);
-  v.onclick=e=>{const b=e.target.closest('[data-p]')?.dataset.p;if(b)e.stopPropagation();if(b==='x')history.back();if(b==='d')savePDF(blob,name);if(b==='s')sharePDF(blob,name,f);if(b==='c'){const l='https://pkpradipkapadiya-source.github.io/sarthi-current/app/index.html#pdf';(navigator.clipboard?.writeText(l)||Promise.reject()).then(()=>toast('લિંક કોપી થઈ')).catch(()=>prompt('આ લિંક કોપી કરો',l))}if(e.target.tagName==='IMG')v.classList.toggle('zm')};v.querySelector('[data-p=x]').focus()}
+  v.onclick=e=>{const b=e.target.closest('[data-p]')?.dataset.p;if(b)e.stopPropagation();if(b==='x')history.back();if(b==='d')savePDF(blob,name);if(b==='s')givePDF({blob,name});if(b==='c'){const l='https://pkpradipkapadiya-source.github.io/sarthi-current/app/index.html#pdf';(navigator.clipboard?.writeText(l)||Promise.reject()).then(()=>toast('લિંક કોપી થઈ')).catch(()=>prompt('આ લિંક કોપી કરો',l))}if(e.target.tagName==='IMG')v.classList.toggle('zm')};v.querySelector('[data-p=x]').focus()}
