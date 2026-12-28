@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^https:\/\//.test(u)?esc(u):'#home';
 const KEY='sarthi-current-v1';
-const blank=()=>({act:{},tests:[],right:{},wrong:{},saved:[],cards:{},plan:{subs:[],week:{},done:{}},exam:{name:'',date:''},set:{fest:'on',theme:'auto',fs:16,timer:true,neg:true},stars:{},qual:'',focus:{},yatra:{at:0,log:{}},seen:{},syl:{},run:null});
+const blank=()=>({act:{},tests:[],right:{},wrong:{},saved:[],cards:{},plan:{subs:[],week:{},done:{}},exam:{name:'',date:''},set:{fest:'on',theme:'auto',fs:16,timer:true,neg:true},stars:{},qual:'',focus:{},yatra:{at:0,log:{}},seen:{},syl:{},prep:'',run:null});
 let S=blank();
 const merge=o=>{const b=blank();for(const k in b)if(o&&o[k]!=null&&typeof o[k]===typeof b[k]||k==='run'&&o?.run)b[k]=(k==='set'||k==='plan'||k==='exam'||k==='yatra')?{...b[k],...o[k]}:o[k];return b};
 try{S=merge(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
@@ -32,8 +32,9 @@ const nap=t=>new Promise(r=>setTimeout(r,t));
 const get=async(u,n=3)=>{for(let i=1;;i++){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000+i*4000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw Error(r.status+' '+u);return await r.json()}finally{clearTimeout(t)}}catch(e){if(i>=n||/^404/.test(e.message))throw e;await nap(500*i)}}};
 function toQ(line,id,sub,r){const[q,a,b,c,d,e]=line.split('|');const o=mix([a,b,c,d],r||rng(id));return{id,sub,q,o,a:o.indexOf(a),e}}
 const bank=id=>{if(id==='ganit')return Array.from({length:25},mathQ);if(id==='reasoning')return Array.from({length:25},reasonQ);const s=D.mcq.find(x=>x.id===id);return s.q.map((l,i)=>toQ(l,id+i,s.name))};
-const allQ=()=>D.mcq.flatMap(s=>bank(s.id));
-const subjects=()=>[...D.mcq.map(s=>({id:s.id,name:s.name,n:s.q.length})),{id:'ganit',name:'ગણિત',n:25,gen:1},{id:'reasoning',name:'રીઝનિંગ',n:25,gen:1}];
+// x: એક જ પરીક્ષાના ટેકનિકલ વિષય, સામાન્ય રમત અને મોકમાં ન આવે
+const allQ=t=>D.mcq.filter(s=>t||!s.x).flatMap(s=>bank(s.id));
+const subjects=()=>[...D.mcq.map(s=>({id:s.id,name:s.name,n:s.q.length,x:s.x})),{id:'ganit',name:'ગણિત',n:25,gen:1},{id:'reasoning',name:'રીઝનિંગ',n:25,gen:1}];
 // ગણિત અને રીઝનિંગ: દર વખતે નવી રકમ
 const num=(q,a,e,sub,step,suf='',pre='')=>{const s=new Set([a]);const k=[step,-step,2*step,-2*step,3*step,4*step];mix(k).forEach(x=>{if(s.size<4&&a+x>0)s.add(+(a+x).toFixed(2))});let z=5;while(s.size<4)s.add(a+step*z++);const o=mix([...s]);return{id:'g'+q,sub,q,o:o.map(x=>pre+x.toLocaleString('en-IN')+suf),a:o.indexOf(a),e}};
 const R=(a,b,s=1)=>a+s*rnd(Math.floor((b-a)/s)+1), gcd=(a,b)=>b?gcd(b,a%b):a;

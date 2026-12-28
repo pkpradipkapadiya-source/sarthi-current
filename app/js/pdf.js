@@ -99,6 +99,10 @@ async function buildPDF(doc,name,K){
       y+=50}
     note(1);
   }
+  // નોંધ: ટોપિકનું નામ અને મુદ્દા
+  if(doc.type==='notes'){
+    head='નોંધ';for(const[i,t]of doc.items.entries()){const TL=wrapT(t[0],33,CW-92),P=bl(t.slice(1),CW-52),ph=bh(P)+30,th=TL.length*44+26;await room(Math.min(th+ph+34,BOT-TOP-10));x.beginPath();x.arc(M+30,y+30,30,0,7);x.fillStyle=C.g;x.fill();x.fillStyle='#fff';x.font=ft(25);x.textAlign='center';x.fillText(i+1,M+30,y+39);x.textAlign='left';TL.forEach((l,k)=>{x.font=ft(33);x.fillStyle=C.g;x.fillText(l,M+78,y+40+k*44);if(k===TL.length-1)wavy(M+78,y+54+k*44,x.measureText(l).width)});y+=th;box(M,y,CW,ph,'#e9f2fd','#64a5ee',18);bd(P,M+26,y+16,CW-52,'#1e88e5');y+=ph+34}
+  }
   if(doc.type==='line'){
     head='વન લાઇનર';const X=M+90,w=CW-120,L=doc.items.map(o=>qa(o[0],o[1],w)),hh=o=>qh(o)+20;let i=0;
     while(i<L.length){let h=28,j=i;while(j<L.length&&y+h+hh(L[j])<=BOT)h+=hh(L[j++]);if(j===i){await np();continue}yellow(y,h);let q=y+18;for(;i<j;i++){x.beginPath();x.ellipse(M+52,q+18,25,18,0,0,7);x.fillStyle=C.g;x.fill();x.fillStyle='#fff';x.font=f(21,1);x.textAlign='center';x.fillText(i+1,M+52,q+26);x.textAlign='left';const z=qd(L[i],X,q,w);if(i<j-1){x.setLineDash([7,5]);x.strokeStyle='#f0b429';x.lineWidth=1.4;x.beginPath();x.moveTo(M+30,z+8);x.lineTo(R-20,z+8);x.stroke();x.setLineDash([])}q=z+20}y+=h;if(i<L.length)await np()}
