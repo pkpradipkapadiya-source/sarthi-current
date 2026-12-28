@@ -25,16 +25,21 @@ function ask(title,html,btns){const d=$('#dlg');d.innerHTML=`<h3>${esc(title)}</
 const IC={fest:'M4 4c4 4 12 4 16 0M8 6.500v6M16 6.500v6M12 7.500V12M12 12c3 4 4 6 0 9-4-3-3-5 0-9M7 12.500h2v3H7zM15 12.500h2v3h-2z',home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',news:'M4 4h13v16H6a2 2 0 0 1-2-2zM17 9h3v9a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4',jobs:'M3 8h18v12H3zM9 8V4h6v4M3 13h18',mcq:'M8 6h12M8 12h12M8 18h12M3.5 6h1M3.5 12h1M3.5 18h1',pdf:'M6 2h9l4 4v16H6zM15 2v5h4M12 10v7M9 14l3 3 3-3',find:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',prefs:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',result:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',games:'M7 8h10a5 5 0 0 1 0 10l-3-3h-4l-3 3A5 5 0 0 1 7 8M8 11v3M6.500 12.500h3M16 12.500h.1',mock:'M12 6a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 10v4l3 2M9 2h6',plan:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15l2 2 5-4',cards:'M3 7h13v13H3zM8 7V3h13v13h-5',fix:'M4 12a8 8 0 1 0 3-6.200M4 4v5h5',stats:'M4 20V11M10 20V4M16 20v-7M21 20H2',focus:'M7 3h10M7 21h10M8 3c0 6 8 6 8 18M16 3c0 6-8 6-8 18',links:'M4 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0M15 5a3 3 0 1 0 6 0 3 3 0 0 0-6 0M15 19a3 3 0 1 0 6 0 3 3 0 0 0-6 0M9.500 10.500l6-4M9.500 13.500l6 4',exams:'M5 3v18M5 4h13l-3 4 3 4H5',video:'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM10 8.500l6 3.500-6 3.500z',story:'M5 3h14v18H5zM9 8h6M9 12h6M2 6v12M22 6v12',yatra:'M4 17a3.500 3.500 0 1 0 7 0 3.500 3.500 0 0 0-7 0M2 12h12l3-5M4 12V6h7v6M7.500 6V2l4 1.500-4 1.500M14 12l6 6',sound:'M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 // ડેટા
-const D={news:{}};
+const D={news:{},daily:[]};
 // વચન t મિલિસેકન્ડમાં પૂરું ન થાય કે તૂટે તો d આપે, જેથી કંઈ અટકે નહીં
 const soft=(p,t,d)=>Promise.race([Promise.resolve(p).catch(()=>d),new Promise(r=>setTimeout(()=>r(d),t))]);
 const nap=t=>new Promise(r=>setTimeout(r,t));
 const get=async(u,n=3)=>{for(let i=1;;i++){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000+i*4000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw Error(r.status+' '+u);return await r.json()}finally{clearTimeout(t)}}catch(e){if(i>=n||/^404/.test(e.message))throw e;await nap(500*i)}}};
 function toQ(line,id,sub,r){const[q,a,b,c,d,e]=line.split('|');const o=mix([a,b,c,d],r||rng(id));return{id,sub,q,o,a:o.indexOf(a),e}}
-const bank=id=>{if(id==='ganit')return Array.from({length:25},mathQ);if(id==='reasoning')return Array.from({length:25},reasonQ);const s=D.mcq.find(x=>x.id===id);return s.q.map((l,i)=>toQ(l,id+i,s.name))};
+// રોજના નવા પ્રશ્ન: data/daily.json, નવી તારીખ પહેલાં
+const SUBN=id=>id==='ganit'?'ગણિત':id==='reasoning'?'રીઝનિંગ':D.mcq.find(x=>x.id===id)?.name||id;
+const dq=(id,x)=>(x.q[id]||[]).map((l,i)=>toQ(l,id+'@'+x.d+'.'+i,SUBN(id)));
+const dqAll=id=>D.daily.flatMap(x=>dq(id,x));
+const genQ=(id,n)=>{const f=id==='ganit'?mathQ:reasonQ,L=mix(dqAll(id).slice(0,40)).slice(0,Math.ceil(n/2)),s=new Set(L.map(x=>x.id));for(let t=0;L.length<n&&t<2000;t++){const q=f();if(!s.has(q.id)){s.add(q.id);L.push(q)}}return mix(L)};
+const bank=id=>{if(id==='ganit'||id==='reasoning')return genQ(id,25);const s=D.mcq.find(x=>x.id===id);return[...s.q.map((l,i)=>toQ(l,id+i,s.name)),...dqAll(id)]};
 // x: એક જ પરીક્ષાના ટેકનિકલ વિષય, સામાન્ય રમત અને મોકમાં ન આવે
 const allQ=t=>D.mcq.filter(s=>t||!s.x).flatMap(s=>bank(s.id));
-const subjects=()=>[...D.mcq.map(s=>({id:s.id,name:s.name,n:s.q.length,x:s.x})),{id:'ganit',name:'ગણિત',n:25,gen:1},{id:'reasoning',name:'રીઝનિંગ',n:25,gen:1}];
+const subjects=()=>[...D.mcq.map(s=>({id:s.id,name:s.name,n:s.q.length+D.daily.reduce((a,d)=>a+(d.q[s.id]||[]).length,0),x:s.x})),{id:'ganit',name:'ગણિત',n:25,gen:1},{id:'reasoning',name:'રીઝનિંગ',n:25,gen:1}];
 // ગણિત અને રીઝનિંગ: દર વખતે નવી રકમ
 const num=(q,a,e,sub,step,suf='',pre='')=>{const s=new Set([a]);const k=[step,-step,2*step,-2*step,3*step,4*step];mix(k).forEach(x=>{if(s.size<4&&a+x>0)s.add(+(a+x).toFixed(2))});let z=5;while(s.size<4)s.add(a+step*z++);const o=mix([...s]);return{id:'g'+q,sub,q,o:o.map(x=>pre+x.toLocaleString('en-IN')+suf),a:o.indexOf(a),e}};
 const R=(a,b,s=1)=>a+s*rnd(Math.floor((b-a)/s)+1), gcd=(a,b)=>b?gcd(b,a%b):a;
