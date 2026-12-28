@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/app.css?v=32">
 </head>
 <body>
 <header class="top"><a class="brand" href="#home"><img src="img/logo.png" width="112" height="56" alt="Sarthi Digital Classroom"><span>સારથિ કરંટ</span></a><span class="grow"></span><a class="ib" href="#find" aria-label="શોધો" id="ic-find"></a><a class="ib" href="#prefs" aria-label="પસંદગી" id="ic-prefs"></a></header>
@@ -17,11 +17,11 @@
 <main id="v" tabindex="-1"><div class="splash"><img src="img/logo.png" alt=""><p>એપ ખૂલી રહી છે</p></div></main>
 <div id="toast" role="status"></div>
 <dialog id="dlg"></dialog>
-<script src="js/core.js"></script>
-<script src="js/fest.js"></script>
-<script src="js/pdf.js"></script>
-<script src="js/games.js"></script>
-<script src="js/app.js"></script>
+<script src="js/core.js?v=32"></script>
+<script src="js/fest.js?v=32"></script>
+<script src="js/pdf.js?v=32"></script>
+<script src="js/games.js?v=32"></script>
+<script src="js/app.js?v=32"></script>
 <script>if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;let on=0;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||on++)return;const go=()=>{if(document.querySelector('.pv,.story,dialog[open]')||location.hash==='#test'||pdfOn)setTimeout(go,4000);else location.reload()};go()})}</script>
 </body>
 </html>
