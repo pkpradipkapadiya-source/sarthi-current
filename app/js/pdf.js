@@ -110,18 +110,20 @@ async function buildPDF(doc,name,K){
   if(doc.type!=='news'){y+=34;note(doc.type)}
   await end();if(Ad)try{await adPage()}catch(e){console.warn('ad',e);if(c)c.width=c.height=0}
   const parts=[],off=[];let len=0;const enc=new TextEncoder(),add=b=>{if(typeof b==='string')b=enc.encode(b);parts.push(b);len+=b.length},obj=(n,b)=>{off[n]=len;add(n+' 0 obj\n');b.forEach(add);add('\nendobj\n')};
-  add('%PDF-1.4\n');const n=pages.length,px=v=>(v*595/W).toFixed(1);obj(1,['<</Type/Catalog/Pages 2 0 R>>']);obj(2,[`<</Type/Pages/Count ${n}/Kids[${pages.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`]);
+  add('%PDF-1.4\n');add(new Uint8Array([37,226,227,207,211,10]));const n=pages.length,px=v=>(v*595/W).toFixed(1);obj(1,['<</Type/Catalog/Pages 2 0 R>>']);obj(2,[`<</Type/Pages/Count ${n}/Kids[${pages.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`]);
   for(let i=0;i<n;i++){const j=pages[i],a=3+i*3,s='q 595 0 0 842 0 0 cm /I Do Q';
     obj(a,[`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${a+2} 0 R>>>>/Contents ${a+1} 0 R/Annots[${links[i].map(l=>`<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect[${px(l[0])} ${(842-l[1]*842/H-l[3]*842/H).toFixed(1)} ${px(l[0]+l[2])} ${(842-l[1]*842/H).toFixed(1)}]/A<</S/URI/URI(${encodeURI(decodeURI(l[4])).replace(/[()\\]/g,'\\$&')})>>>>`).join('')}]>>`]);obj(a+1,[`<</Length ${s.length}>>stream\n${s}\nendstream`]);obj(a+2,[`<</Type/XObject/Subtype/Image/Width ${PW}/Height ${PH}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`,j,'\nendstream'])}
-  const sx=len,N=3+n*3;add(`xref\n0 ${N}\n0000000000 65535 f \n`);for(let i=1;i<N;i++)add(String(off[i]).padStart(10,'0')+' 00000 n \n');add(`trailer<</Size ${N}/Root 1 0 R>>\nstartxref\n${sx}\n%%EOF`);
+  obj(3+n*3,['<</Title(Sarthi Current)/Producer(Sarthi Digital Classroom)>>']);const sx=len,N=4+n*3,id=[...crypto.getRandomValues(new Uint8Array(16))].map(z=>z.toString(16).padStart(2,'0')).join('');add(`xref\n0 ${N}\n0000000000 65535 f \n`);for(let i=1;i<N;i++)add(String(off[i]).padStart(10,'0')+' 00000 n \n');add(`trailer<</Size ${N}/Root 1 0 R/Info ${3+n*3} 0 R/ID[<${id}><${id}>]>>\nstartxref\n${sx}\n%%EOF\n`);
   const blob=new Blob(parts,{type:'application/pdf'});
   if(pdfTo){pdfTo(blob,name.replace(/ /g,'-'));return blob}
   viewPDF(blob,name.replace(/ /g,'-'),pages,links.map(L=>L.map(l=>[l[0]/W*100,l[1]/H*100,l[2]/W*100,l[3]/H*100,l[4]])));return blob}
 // ફોનમાં સાચવો
+const inApp=()=>!self.AndroidApp&&!self.claude?.use&&/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent);
 async function savePDF(blob,name){
+  if(inApp()){const l=APPURL+'#pdf';ask('PDF માટે Chrome માં ખોલો','<p>આ એપની અંદરના બ્રાઉઝરમાં PDF ની ફાઇલ બરાબર બનતી નથી. એ જ પાનું Chrome માં ખોલો અને ત્યાંથી ડાઉનલોડ કરો.</p>',[['Chrome માં ખોલો',()=>{location.href='intent://'+l.slice(8).split('#')[0]+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(l)+';end'}],['લિંક કૉપી કરો',()=>copy(l)],['બંધ કરો']]);return}
   if(self.AndroidApp){AndroidApp.savePdf(await b64(blob),name);return}
   if(self.claude?.use){const d=await claude.use('downloads');if(!d){toast('આ જગ્યાએ ડાઉનલોડ ઉપલબ્ધ નથી');return}try{await d.save({filename:name,data:blob})}catch(e){toast('PDF સાચવી નથી')}return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),12e4);toast('PDF ડાઉનલોડ ફોલ્ડરમાં સચવાય છે')}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new File([blob],name,{type:'application/pdf'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),18e5);toast('PDF ડાઉનલોડ ફોલ્ડરમાં સચવાય છે')}
 // એપની અંદર જ PDF ખોલો: બીજી કોઈ એપની જરૂર નહીં
 const b64=async blob=>{const u=new Uint8Array(await blob.arrayBuffer());let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(t)};
 async function sharePDF(blob,name,f){
